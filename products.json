@@ -1,0 +1,59 @@
+[
+    {
+        "slug": "glowyy",
+        "title": "Glowyy",
+        "description": "A considered eCommerce experience with custom Shopify functionality.",
+        "about": "A Shopify storefront focused on a distinctive shopping experience, thoughtful interactions and flexible merchandising.",
+        "type": "SHOPIFY DEVELOPMENT",
+        "image": "project-placeholder.svg",
+        "technologies": [
+            "Shopify",
+            "Liquid",
+            "JavaScript",
+            "CSS"
+        ],
+        "theme_url": "",
+        "price": "",
+        "buy_url": "",
+        "live_url": "",
+        "guide": "## Before you start\n- Download the theme folder from your purchase and unzip it once\n- Find the theme .zip file inside and leave that one zipped\n- Your documentation password is in the same folder\n\n## Install the theme\n1. In your Shopify admin, open Online Store, then Themes\n2. Choose Add theme, then Upload zip file\n3. Pick the theme .zip and wait for the upload to finish\n4. Choose Customize to open the theme editor\n\n## Make it yours\n1. Add your logo in the header section\n2. Set your colours and fonts in Theme settings\n3. Replace the sample pictures and text on the homepage\n4. Preview on your phone, then choose Publish"
+    },
+    {
+        "slug": "devigns",
+        "title": "Devigns",
+        "description": "Digital experiences built around culture, creativity and technology.",
+        "about": "A digital presence and eCommerce-oriented experience combining brand storytelling and practical functionality.",
+        "type": "WEB DEVELOPMENT",
+        "image": "project-placeholder.svg",
+        "technologies": [
+            "PHP",
+            "JavaScript",
+            "CSS",
+            "Responsive UI"
+        ],
+        "price": "",
+        "buy_url": "",
+        "live_url": "",
+        "theme_url": "",
+        "guide": "## Before you start\n- You need web hosting with PHP 8 or newer\n- Download the project folder and unzip it on your computer\n- Your documentation password is in the same folder\n\n## Put it online\n1. Open the file manager in your hosting panel\n2. Upload all the files into the public_html folder, or a folder inside it\n3. Open your website address to check that it loads\n4. Replace the sample text and pictures with your own"
+    },
+    {
+        "slug": "immersive-brochure",
+        "title": "Immersive Brochure",
+        "description": "An interactive, immersive digital portfolio experience.",
+        "about": "A custom PHP and Three.js experience with an editable content structure and immersive visual presentation.",
+        "type": "CUSTOM DEVELOPMENT",
+        "image": "project-placeholder.svg",
+        "technologies": [
+            "PHP",
+            "Three.js",
+            "JavaScript",
+            "JSON"
+        ],
+        "price": "",
+        "buy_url": "",
+        "live_url": "",
+        "theme_url": "",
+        "guide": "## Before you start\n- You need web hosting with PHP 8 or newer\n- Download the project folder and unzip it on your computer\n- Your documentation password is in the same folder\n\n## Put it online\n1. Open the file manager in your hosting panel\n2. Upload all the files into the public_html folder, or a folder inside it\n3. Open your website address to check that it loads\n4. Replace the sample text and pictures with your own"
+    }
+]
