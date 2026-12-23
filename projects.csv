@@ -1,4 +1,4 @@
-slug,title,description,type,price,image,buy_url,theme_url,live_url,about,guide,documentation,docs_password,created_at
+slug,title,description,type,price,image,buy_url,theme_url,live_url,about,guide,documentation,docs_password,created_at,technologies
 glowyy,Glowyy,A considered eCommerce experience with custom Shopify functionality.,SHOPIFY DEVELOPMENT,,project-placeholder.svg,,,,"A Shopify storefront focused on a distinctive shopping experience, thoughtful interactions and flexible merchandising.","## Before you start
 - Download the theme folder from your purchase and unzip it once
 - Find the theme .zip file inside and leave that one zipped
@@ -14,7 +14,7 @@ glowyy,Glowyy,A considered eCommerce experience with custom Shopify functionalit
 1. Add your logo in the header section
 2. Set your colours and fonts in Theme settings
 3. Replace the sample pictures and text on the homepage
-4. Preview on your phone, then choose Publish",,,
+4. Preview on your phone, then choose Publish",,,,"Shopify, Liquid, JavaScript, CSS"
 devigns,Devigns,"Digital experiences built around culture, creativity and technology.",WEB DEVELOPMENT,,project-placeholder.svg,,,,A digital presence and eCommerce-oriented experience combining brand storytelling and practical functionality.,"## Before you start
 - You need web hosting with PHP 8 or newer
 - Download the project folder and unzip it on your computer
@@ -24,7 +24,7 @@ devigns,Devigns,"Digital experiences built around culture, creativity and techno
 1. Open the file manager in your hosting panel
 2. Upload all the files into the public_html folder, or a folder inside it
 3. Open your website address to check that it loads
-4. Replace the sample text and pictures with your own",,,
+4. Replace the sample text and pictures with your own",,,,"PHP, JavaScript, CSS, Responsive UI"
 immersive-brochure,Immersive Brochure,"An interactive, immersive digital portfolio experience.",CUSTOM DEVELOPMENT,,project-placeholder.svg,,,,A custom PHP and Three.js experience with an editable content structure and immersive visual presentation.,"## Before you start
 - You need web hosting with PHP 8 or newer
 - Download the project folder and unzip it on your computer
@@ -34,4 +34,4 @@ immersive-brochure,Immersive Brochure,"An interactive, immersive digital portfol
 1. Open the file manager in your hosting panel
 2. Upload all the files into the public_html folder, or a folder inside it
 3. Open your website address to check that it loads
-4. Replace the sample text and pictures with your own",,,
+4. Replace the sample text and pictures with your own",,,,"PHP, Three.js, JavaScript, JSON"
