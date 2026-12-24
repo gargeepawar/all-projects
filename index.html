@@ -7,8 +7,23 @@
 <style>.loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;background:#f7f7f5;font-family:Manrope,Arial,sans-serif;text-align:center}.loader.done{display:none}</style>
 <noscript><style>.loader{display:none}</style></noscript>
 <link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="v9.css">
-<link rel="stylesheet" href="v10.css?v=11">
+<link rel="stylesheet" href="v9.css?v=12">
+<style>
+.think{display:none}
+@media(min-width:1001px){
+#about{position:relative}
+#about>:not(.think){max-width:560px}
+.think{display:block;position:absolute;right:0;top:50%;translate:0 -50%;width:min(420px,calc(100% - 590px))}
+.think svg{display:block;width:100%;height:auto}
+.think g{animation:lit 6s calc(var(--i)*2s) infinite}
+.think g circle{animation:fill 6s calc(var(--i)*2s) infinite}
+.think .orbit{transform-origin:210px 203px;animation:turn 12s linear infinite}
+}
+@keyframes fill{8%,28%{fill-opacity:.38;stroke-width:3}38%{fill-opacity:.14}}
+@keyframes lit{8%,28%{translate:0 -6px}38%{translate:0 0}}
+@keyframes turn{to{rotate:1turn}}
+@media(prefers-reduced-motion:reduce){.think *{animation:none!important}}
+</style>
 </head><body id="top">
 <div class="loader" role="status" aria-label="Loading">
   <div class="loader-card"><span class="loader-topic">Design</span><p class="loader-quote">“Design is how it works.”</p><small class="loader-author">Steve Jobs</small><span class="loader-line"></span></div></div>
@@ -58,7 +73,7 @@
   <div class="eyebrow">How I think</div>
   <div class="about-grid grid grid-cols-2 gap-x-14 gap-y-7 items-center"><h2>Good development<br>is more than code.</h2><p class="section-help">What I focus on and the skills I bring to a project.</p><p>I care about how a product looks, how it works and why it exists. My approach combines practical development with thoughtful design decisions and an understanding of the business behind every experience.</p></div>
   <div class="skill-list flex flex-wrap gap-2 mt-8"><span>Shopify & Liquid</span><span>Custom Development</span><span>eCommerce</span><span>Automation</span><span>UI Implementation</span><span>Integrations</span></div>
-<div class="flow" role="img" aria-label="Example automation: a new order updates stock, emails the customer and notifies the team"><p>An order that runs itself</p><ol><li style="--i:0"><i>✓</i><div><b>New order</b><span>Placed on the Shopify store</span></div></li><li style="--i:1"><i>✓</i><div><b>Stock updated</b><span>Inventory syncs by itself</span></div></li><li style="--i:2"><i>✓</i><div><b>Email sent</b><span>Customer gets a confirmation</span></div></li><li style="--i:3"><i>✓</i><div><b>Team notified</b><span>Ready to pack and ship</span></div></li></ol></div>
+<div class="think"><svg viewBox="0 0 420 390" width="420" role="img" aria-label="Design, development and business overlap to make a good product" text-anchor="middle" font-family="Manrope,Arial,sans-serif"><g style="--i:0"><circle cx="210" cy="130" r="100" fill="#7398d0" fill-opacity=".14" stroke="#2f5796" stroke-width="1.5"/><text x="210" y="82" font-size="15" font-weight="800" fill="#151719">Design</text><text x="210" y="101" font-size="12" fill="#62676a">how it looks</text></g><g style="--i:1"><circle cx="146" cy="240" r="100" fill="#7398d0" fill-opacity=".14" stroke="#2f5796" stroke-width="1.5"/><text x="126" y="270" font-size="15" font-weight="800" fill="#151719">Development</text><text x="126" y="289" font-size="12" fill="#62676a">how it works</text></g><g style="--i:2"><circle cx="274" cy="240" r="100" fill="#7398d0" fill-opacity=".14" stroke="#2f5796" stroke-width="1.5"/><text x="294" y="270" font-size="15" font-weight="800" fill="#151719">Business</text><text x="294" y="289" font-size="12" fill="#62676a">why it exists</text></g><circle class="orbit" cx="210" cy="203" r="44" fill="none" stroke="#2f5796" stroke-width="2" stroke-dasharray="6 8"/><circle cx="210" cy="203" r="35" fill="#111519"/><text x="210" y="208" font-size="13" font-weight="700" fill="#fff">Product</text></svg></div>
 <p class="section-note">Clear code, considered design and a reason behind every choice.</p></section>
 
 <section class="contact wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="contact"><div class="contact-panel grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-16 bg-[#171c20] text-white p-16 rounded-[22px]">
