@@ -41,11 +41,11 @@
 <div class="detail-bottom grid grid-cols-[minmax(0,1fr)_270px] gap-x-20 gap-y-10"><div><h2>About this product</h2><p>${esc(p.about || p.description)}</p><div class="skill-list flex flex-wrap gap-2 mt-8">${String(p.technologies || '').split(',').filter(t => t.trim()).map(t => `<span>${esc(t.trim())}</span>`).join('')}</div></div><div class="product-actions grid gap-2.5 content-start">${buy(p, 'button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-dark bg-[#111519] text-white rounded-md')}${web(p.theme_url) && web(p.buy_url) ? `<a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="${esc(p.theme_url)}" target="_blank" rel="noopener">Shopify theme page</a>` : ''}${web(p.live_url) ? `<a class="button button-outline inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-white border-[#cfd3d1] rounded-[14px]" href="${esc(p.live_url)}" target="_blank" rel="noopener">View live site</a>` : ''}</div></div></section>
 <section class="support wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="support"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How can I help?</h2></div><div class="support-grid"><form class="contact-form card grid gap-4 content-start min-w-0" data-form data-product-title="${esc(p.title)}">${fields('What do you need help with?')}</form><div class="help-links"><a class="help-card" href="#guide"><strong>How-to guide</strong><span>Set it up step by step. Open to everyone.</span><em>Read the guide ↓</em></a><a class="help-card help-dark" href="#docs"><strong>Documentation</strong><span>For buyers. The password is in your theme folder.</span><em>Unlock documentation ↓</em></a></div></div></section>
 <section class="guide wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="guide"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How-to guide</h2></div><div class="doc-content">${format(p.guide) || '<p>The guide is being written.</p>'}</div></section>
-<section class="docs wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="docs"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>Documentation</h2></div><form class="docs-lock card grid grid-cols-2 gap-x-14 gap-y-6 items-center" data-docs><div><h3>For buyers</h3><p>Your password is in the theme folder you bought.</p></div><div class="docs-field"><label>Password<input type="password" name="password" required></label><button class="button button-dark inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#111519] text-white rounded-md" data-busy="Checking…">Unlock</button></div></form></section>
+<section class="docs wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="docs"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>Documentation</h2></div></div><form class="docs-lock card grid grid-cols-2 gap-x-14 gap-y-6 items-center" data-docs><div><h3>For buyers</h3><p>Your password is in the theme folder you bought.</p></div><div class="docs-field"><label>Password<input type="password" name="password" required></label><button class="button button-dark inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#111519] text-white rounded-md" data-busy="Checking…">Unlock</button></div></form></section>
 `;
     }
   } else if ($('[data-support]')) {
-    $('[data-support]').innerHTML = `<section class="form-page wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><h1>How can I help you?</h1><p class="detail-lead">Share the issue or question and I will get back to you.</p><div class="support-grid"><form class="contact-form card grid gap-4 content-start" data-form data-product-title="General question"><label>Product<select name="topic"><option value="">General question</option>${list.map(p => `<option value="buy:${esc(p.slug)}">${esc(p.title)}</option>`).join('')}</select></label>${fields('How can I help?')}</form><div class="help-links">${list.map(p => `<a class="help-card" href="${page(p)}#guide"><strong>${esc(p.title)}</strong><span>How-to guide and documentation</span></a>`).join('')}</div></div></section>`;
+    $('[data-support]').innerHTML = `<section class="form-page wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="eyebrow">Product support</div><h1>How can I help you?</h1><p class="detail-lead">Share the issue or question and I will get back to you.</p><div class="support-grid"><form class="contact-form card grid gap-4 content-start" data-form data-product-title="General question"><label>Product<select name="topic"><option value="">General question</option>${list.map(p => `<option value="buy:${esc(p.slug)}">${esc(p.title)}</option>`).join('')}</select></label>${fields('How can I help?')}</form><div class="help-links">${list.map(p => `<a class="help-card" href="${page(p)}#guide"><strong>${esc(p.title)}</strong><span>How-to guide and documentation</span></a>`).join('')}</div></div></section>`;
   } else {
     const l = [...list].sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
     if (l) {
@@ -91,6 +91,20 @@
     } catch (x) { say(x instanceof TypeError ? 'Could not connect. Please try again.' : x.message); }
     b.disabled = false; b.textContent = label;
   });
+
+  /* Hello note and soft cursor light from the starter design. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!host && !$("[data-support]")) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="micro-toast" role="status">✳ Thoughtful by design. Built to work.</div>');
+      const t = $('.micro-toast');
+      setTimeout(() => t.classList.add('show'), 1800); setTimeout(() => t.classList.remove('show'), 6200);
+    }
+    if (matchMedia('(pointer: fine)').matches) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="pointer-glow" aria-hidden="true"></div>');
+      const glow = $('.pointer-glow');
+      addEventListener('pointermove', e => { glow.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true });
+    }
+  }
 
   /* Animations start once the content exists. */
   const s = document.createElement('script'); s.src = 'script.js'; document.body.append(s);
