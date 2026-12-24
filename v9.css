@@ -247,8 +247,8 @@ body{font-size:16px;line-height:1.7}
 .loader .loader-card small{font-size:14px}
 
 /* ===== v18 type hierarchy (mobile first). Edit sizes here only. ===== */
-:root{--t-display:30px;--t-h1:30px;--t-h2:24px;--t-h3:18px;--t-lead:16px;--t-body:16px;--t-small:14px;--t-caption:12px}
-@media(min-width:768px){:root{--t-display:48px;--t-h1:44px;--t-h2:32px;--t-lead:18px}}
+:root{--t-display:28px;--t-h1:26px;--t-h2:22px;--t-h3:16px;--t-lead:15px;--t-body:14px;--t-small:13px;--t-caption:11px}
+@media(min-width:768px){:root{--t-display:40px;--t-h1:34px;--t-h2:26px;--t-h3:16px;--t-lead:15px;--t-body:14px;--t-small:13px;--t-caption:11px}}
 body{font-size:var(--t-body);line-height:1.6}
 html body .hero h1{font-size:var(--t-display)!important;line-height:1.15;letter-spacing:-.035em}
 html body .detail h1,html body .form-page h1{font-size:var(--t-h1)!important;line-height:1.15;letter-spacing:-.035em}
@@ -259,3 +259,10 @@ html body .section-heading h2,html body .about h2,html body .contact-panel h2,ht
 .product-info p,.latest-info p,.help-card p{font-size:var(--t-small);line-height:1.6}
 .site-header nav a,.button,.product-info .button,.detail-bottom .skill-list span,.about .skill-list span{font-size:var(--t-small);line-height:1.4}
 .pill,.tag,.section-note,.popup small{font-size:var(--t-caption);line-height:1.5}
+@media(min-width:768px){.detail-bottom>div>p{font-size:15px}}
+
+/* v20: homepage contact section spans 99% of the screen */
+@media(min-width:1001px){html body section.contact.wrap{width:99%;max-width:none}}
+html body .product-info p,html body .latest-info p,html body .help-card p{font-size:var(--t-small)!important}
+html body .detail-lead,html body .hero-copy{font-size:var(--t-lead)!important}
+html body .detail-bottom>div>p,html body .doc-content p,html body .doc-content li,html body .section-help{font-size:var(--t-body)!important}
