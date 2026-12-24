@@ -57,3 +57,10 @@
     b.textContent = open ? 'Show less' : 'Learn more';
   });
 })();
+
+// Keep floating boxes off the first screen (CSS applies this on desktop only)
+(() => {
+  const mark = () => document.body.classList.toggle('at-top', !!document.querySelector('.hero') && scrollY < innerHeight * .6);
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('DOMContentLoaded', mark);
+})();

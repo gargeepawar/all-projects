@@ -184,3 +184,18 @@ html,body{overflow-x:clip}
   .product-info h3{font-size:17px!important}
   .product-info p{font-size:12.5px}
 }
+
+/* v15: roomier first screen, larger About text on the product page */
+@media(min-width:1001px){
+  html{font-size:14px}
+  :root{--max:1120px;--gutter:80px}
+  .hero{padding:36px 0 72px}
+  .hero-grid{gap:72px}
+  .hero h1{font-size:clamp(30px,2.9vw,44px)}
+  .latest{width:100%;max-width:430px;justify-self:end}
+  .latest .latest-image{display:block;height:clamp(170px,calc(100vh - 370px),280px)}
+  body.at-top .popup,body.at-top .floating-chat{visibility:hidden!important}
+  .detail-bottom h2{font-size:28px}
+  .detail-bottom>div>p{font-size:17px;line-height:1.8}
+  .detail-bottom .skill-list span{font-size:14px}
+}
