@@ -214,3 +214,34 @@ html,body{overflow-x:clip}
 /* No scrollbar while the loader is showing */
 html:has(.loader:not(.done)){scrollbar-width:none}
 html:has(.loader:not(.done))::-webkit-scrollbar{display:none}
+
+/* v17: standard desktop type sizes, smaller loader */
+@media(min-width:1001px){
+  html{font-size:16px}
+  body{font-size:16px;line-height:1.65}
+  .hero h1{font-size:clamp(36px,3.2vw,44px)}
+  .hero-copy,.detail-lead{font-size:16px}
+  .section-heading h2,.about h2,.detail-bottom h2{font-size:32px}
+  .contact-panel h2{font-size:36px}
+  .detail h1,.form-page h1{font-size:48px}
+  .product-info h3{font-size:20px!important}
+  .product-info p,.latest-info p,.doc-content p,.doc-content li,.form-head p{font-size:15px}
+  .detail-bottom>div>p{font-size:17px}
+  .loader-card{width:480px;gap:14px}
+  .loader-topic{font-size:12px;padding:3px 12px}
+  .loader-quote{font-size:24px}
+  .loader-card small{font-size:13px}
+  .loader-line{width:96px;height:1px}
+}
+@media(min-width:1001px){.hero .next-section{bottom:6px}}
+
+/* v17: standard text sizes, comfortable line height everywhere, wider loader */
+html{font-size:16px}
+body{font-size:16px;line-height:1.7}
+.hero-copy,.detail-lead,.section-help,.about>p,.doc-content p,.doc-content li,.form-head p{font-size:16px;line-height:1.75}
+.detail-bottom>div>p{font-size:17px;line-height:1.8}
+.product-info p,.latest-info p{font-size:15px;line-height:1.7}
+.loader-card{width:min(960px,calc(100vw - 32px));max-width:none;padding-inline:12px}
+.loader .loader-quote{font-size:clamp(20px,2.4vw,30px);line-height:1.5;text-wrap:balance}
+.loader .loader-topic{font-size:13px}
+.loader .loader-card small{font-size:14px}
