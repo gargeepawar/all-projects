@@ -8,7 +8,7 @@
   const canvas = $('.pattern');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    const GAP = 28, REACH = innerWidth < 761 ? 22 : 40;
+    const GAP = 28, BIG = innerWidth > 1000, REACH = BIG ? 130 : innerWidth < 761 ? 22 : 40;
     const p = { x: -999, y: -999, tx: -999, ty: -999, power: 0, seen: false };
     let w = 0, h = 0, ripples = [], raf = 0;
     const resize = () => {
@@ -34,7 +34,7 @@
       for (let gy = GAP / 2; gy < h + GAP; gy += GAP) for (let gx = GAP / 2; gx < w + GAP; gx += GAP) {
         const dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy) || 1;
         let k = d < REACH ? (1 - d / REACH) * p.power : 0;
-        let x = gx + dx / d * k * 13, y = gy + dy / d * k * 13;
+        let x = gx + dx / d * k * (BIG ? 22 : 13), y = gy + dy / d * k * (BIG ? 22 : 13);
         for (const r of ripples) {
           const rx = gx - r.x, ry = gy - r.y, rd = Math.hypot(rx, ry) || 1, age = (now - r.t) / 1100;
           const hit = Math.max(0, 1 - Math.abs(rd - age * 420) / 46) * (1 - age);
@@ -45,9 +45,9 @@
       ctx.fillStyle = 'rgba(86,108,136,.4)'; ctx.fill(rest);
       ctx.lineWidth = 1;
       for (const [x, y, k] of near) {
-        if (d2(x, y) < 95) { ctx.strokeStyle = `rgba(78,120,184,${k * .3})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(x, y); ctx.stroke(); }
+        if (d2(x, y) < (BIG ? 150 : 95)) { ctx.strokeStyle = `rgba(78,120,184,${k * .3})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(x, y); ctx.stroke(); }
         ctx.fillStyle = `rgba(62,107,176,${.4 + k * .5})`;
-        ctx.beginPath(); ctx.arc(x, y, 1 + k * 2, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 1 + k * (BIG ? 3 : 2), 0, 7); ctx.fill();
       }
       const moving = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > .3 || (p.tx < -900 ? p.power > .01 : p.power < .99);
       if (ripples.length || moving || (!p.seen && !calm)) wake();
