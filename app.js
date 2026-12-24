@@ -47,7 +47,7 @@
   } else {
     const l = [...list].sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))[0];
     if (l) {
-      $('.latest').innerHTML = `<a class="latest-window" href="${page(l)}"><span class="latest-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="latest-image"><img src="${img(l.image)}" alt="${esc(l.title)} preview"></span></a><div class="latest-info"><div class="latest-head"><h2>${esc(l.title)}</h2><span class="pill">Latest project</span></div><div class="latest-row"><p>${esc(String(l.description || '').split(' ').slice(0, 9).join(' ').replace(/[.,;:]+$/, ''))}…</p>${buy(l, 'button bg-[#2f5796] text-white')}</div></div>`;
+      $('.latest').innerHTML = `<a class="latest-window" href="${page(l)}"><span class="latest-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="latest-image"><img src="${img(l.image)}" alt="${esc(l.title)} preview"></span></a><div class="latest-info"><div class="latest-head"><h2><a href="${page(l)}">${esc(l.title)}</a></h2><span class="pill">Latest project</span></div><div class="latest-row"><p>${esc(String(l.description || '').split(' ').slice(0, 9).join(' ').replace(/[.,;:]+$/, ''))}…</p>${buy(l, 'button bg-[#2f5796] text-white')}</div></div>`;
       document.body.insertAdjacentHTML('beforeend', `<aside class="popup" aria-label="Latest project" data-lines="${esc(JSON.stringify(['Hey, you made it here!', `Meet ${l.title}.`, 'Want a quick look?']))}" hidden><button class="popup-close" type="button" aria-label="Close">×</button><span class="popup-thumb"><img src="${img(l.image)}" alt=""><i></i></span><div><strong class="popup-line">Meet ${esc(l.title)}.</strong><small>Latest project</small></div><a class="button button-blue button-small inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#2f5796] text-white rounded-md" href="${page(l)}">See it</a></aside>`);
     } else $('.latest').remove();
     $('.work-count').textContent = list.length + (list.length === 1 ? ' project' : ' projects');
@@ -149,5 +149,5 @@
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   await new Promise(done => setTimeout(done, Math.max(0, 1600 - performance.now())));
   $('.loader')?.classList.add('done');
-  const s = document.createElement('script'); s.src = 'script.js?v=8'; document.body.append(s);
+  const s = document.createElement('script'); s.src = 'script.js?v=11'; document.body.append(s);
 })();
