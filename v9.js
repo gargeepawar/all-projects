@@ -12,7 +12,7 @@
     const link = Object.assign(document.createElement('a'), { className: 'button button-outline', textContent: 'Download', download: 'documentation.pdf', href: URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })) });
     const lock = Object.assign(document.createElement('button'), { type: 'button', className: 'button button-outline', textContent: 'Lock again', onclick: () => location.reload() });
     const bar = document.createElement('div'); bar.className = 'peek-actions'; bar.append(link, lock);
-    document.querySelector('.locked')?.remove(); form.replaceWith(box); box.after(bar);
+    form.replaceWith(box); box.after(bar);
     try {
       const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
       await script(base + 'pdf.min.js');
@@ -32,11 +32,10 @@
       if (!text || b.querySelector('svg')) return;
       b.insertAdjacentHTML('afterbegin', `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons.find(i => i[0].test(text))[1]}"/></svg>`);
     });
-    if (!document.querySelector('.locked')) document.querySelector('[data-docs]')?.insertAdjacentHTML('beforebegin', '<div class="locked"><p>Page 1 · Locked</p><p>Page 2 · Locked</p><p>Page 3 · Locked</p></div>');
   };
   const zoom = () => {
     const full = document.documentElement.clientWidth, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.detail-preview, .latest-window').forEach(el => {
+    document.querySelectorAll('.latest-window').forEach(el => {
       if (still || (el.matches('.latest-window') && full > 900)) return el.style.margin = '';
       const p = el.parentElement.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * .65)));
       el.style.marginLeft = -p.left * t + 'px'; el.style.marginRight = -(full - p.right) * t + 'px';

@@ -1,14 +1,32 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=0.96,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gargee Pawar — Developer &amp; Digital Product Builder</title>
 <meta name="description" content="Gargee Pawar — developer with a sense of design and the logic of marketing.">
 <script>document.documentElement.classList.add('js')</script>
+<style>.loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;background:#f7f7f5;font-family:Manrope,Arial,sans-serif;text-align:center}.loader.done{display:none}</style>
+<noscript><style>.loader{display:none}</style></noscript>
 <link rel="stylesheet" href="style.css?v=8">
 <link rel="stylesheet" href="v9.css">
+<link rel="stylesheet" href="v10.css">
 </head><body id="top">
 <div class="loader" role="status" aria-label="Loading">
-  <div class="loader-card"><p>“Good development is more than code.”</p><small>Gargee Pawar</small><span class="loader-line"></span></div></div>
+  <div class="loader-card"><span class="loader-topic">Design</span><p class="loader-quote">“Design is how it works.”</p><small class="loader-author">Steve Jobs</small><span class="loader-line"></span></div></div>
+<script>
+(function(){
+  var q=[['Design','Design is how it works.','Steve Jobs'],
+  ['Design','Good design is as little design as possible.','Dieter Rams'],
+  ['Design','The details are not the details. They make the design.','Charles Eames'],
+  ['Tech','The best way to predict the future is to invent it.','Alan Kay'],
+  ['Tech','Programs must be written for people to read.','Harold Abelson'],
+  ['Tech','Make it work, make it right, make it fast.','Kent Beck'],
+  ['E-commerce','We will continue to focus relentlessly on our customers.','Jeff Bezos'],
+  ['E-commerce','There is only one boss. The customer.','Sam Walton']];
+  var n=0;try{n=(+sessionStorage.getItem('quote')||Math.floor(Math.random()*q.length));sessionStorage.setItem('quote',(n+1)%q.length||q.length)}catch(e){n=Math.floor(Math.random()*q.length)}
+  var x=q[n%q.length],s=function(c,t){document.querySelector(c).textContent=t};
+  s('.loader-topic',x[0]);s('.loader-quote','“'+x[1]+'”');s('.loader-author',x[2]);
+})();
+</script>
 <canvas class="pattern" aria-hidden="true"></canvas>
 <a class="skip-link" href="index.html#main">Skip to content</a>
 <header class="site-header sticky top-0 z-40 bg-[#f7f7f5]/80 backdrop-blur-md border-b border-[#e6e8e6]"><div class="wrap header-inner w-[min(100%-var(--gutter)*2,var(--max))] mx-auto flex items-center gap-7 min-h-[76px]">
@@ -28,6 +46,6 @@
   <a class="floating-chat" href="index.html#contact"><i></i>Let's chat</a>
 </div>
 <script src="config.js?v=8"></script>
-<script src="v9.js"></script>
-<script src="app.js?v=9"></script>
+<script src="v9.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body></html>
