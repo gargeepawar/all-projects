@@ -30,7 +30,9 @@
   const slug = new URLSearchParams(location.search).get('slug');
   const host = $('[data-product]');
   if (host) {
-    const p = list.find(x => x.slug === slug);
+    /* product.html?slug=deccee/deccee-docs.html opens that product's own guide or documentation page. */
+    const [name, file] = String(slug).split(/\/(.+)/), p = list.find(x => x.slug === name);
+    if (p && file && /^[\w./ -]+\.html?$/i.test(file) && [p.guide, p.documentation].includes(file)) return location.replace(encodeURI(file));
     if (!p) host.innerHTML = `<section class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="empty-state">${failed ? 'This project could not load. Please refresh the page.' : 'That project was not found.'} <a href="index.html#work">See all projects</a></div></section>`;
     else {
       const [guide, docs] = await Promise.all([window.readDoc(p.guide, format), window.readDoc(p.documentation, format)]);
@@ -86,7 +88,7 @@
   });
 
   /* Shop-style bottom bar on phones. */
-  const current = host && list.find(p => p.slug === slug);
+  const current = host && list.find(p => p.slug === String(slug).split('/')[0]);
   const wa = window.waLink(S.whatsapp) || 'index.html#contact';
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const item = (href, label, d, cls = '') => `<a class="${cls}" href="${esc(href)}">${icon(d)}<span>${label}</span></a>`;
@@ -125,8 +127,8 @@
     }
     if (matchMedia('(pointer: fine)').matches) {
       document.body.insertAdjacentHTML('beforeend', '<div class="pointer-glow" aria-hidden="true"></div>');
-      const glow = $('.pointer-glow');
-      addEventListener('pointermove', e => { glow.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true });
+      const glow = $('.pointer-glow'), z = +getComputedStyle(document.documentElement).zoom || 1;
+      addEventListener('pointermove', e => { glow.style.translate = `${e.clientX / z}px ${e.clientY / z}px`; }, { passive: true });
     }
   }
 

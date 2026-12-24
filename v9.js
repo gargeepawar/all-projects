@@ -77,11 +77,13 @@ window.waLink = v => {
     return { topics: split(v).map(t => ({ title: plain(t.title), text: plain(t.body), html: format(t.body) })) };
   };
   const missing = '<p>This page could not load. Please refresh, or send a support request.</p>';
+  /* Load more: opens the full HTML page, or shows the rest here when there is no page. */
+  const more = d => d.url ? `<a class="button bg-[#2f5796] text-white" href="${esc(d.url)}">Load more</a>` : '<button type="button" class="button bg-[#2f5796] text-white" data-more>Load more</button>';
   window.guideBlock = g => {
     const html = g.topics.map(t => (t.title ? `<h3 data-head>${esc(t.title)}</h3>` : '') + t.html).join('');
     const body = g.id ? `<iframe title="How-to guide PDF" src="https://drive.google.com/file/d/${g.id}/preview"></iframe>` : `<div class="doc-content">${html || (g.failed ? missing : '<p>The guide is being written.</p>')}</div>`;
     if (!g.id && !html) return body;
-    return `<div class="peek">${body}</div><p class="cut">Preview ends here</p><div class="peek-actions"><button type="button" class="button bg-[#2f5796] text-white" data-more>Learn more</button>${g.id ? `<a class="button button-outline" href="https://drive.google.com/uc?export=download&id=${g.id}">Download</a>` : ''}</div>`;
+    return `<div class="peek">${body}</div><p class="cut">Preview ends here</p><div class="peek-actions">${more(g)}${g.id ? `<a class="button button-outline" href="https://drive.google.com/uc?export=download&id=${g.id}">Download</a>` : ''}</div>`;
   };
   const short = t => t.replace(/^\d+[.)]\s*/, '');
   let topics = [];
@@ -90,7 +92,7 @@ window.waLink = v => {
     topics = [...docs.map((t, n) => ({ ...t, from: 'Documentation', n, url: d.url })), ...guide.map((t, n) => ({ ...t, from: 'How-to guide', n, url: g.url }))];
     const search = topics.length ? `<div class="docs-search card" role="search"><label for="docs-q">Search the documentation</label><input id="docs-q" type="search" placeholder="Type a word, such as ${esc(short((topics.find(t => t.title !== 'Overview') || topics[0]).title).toLowerCase())}" autocomplete="off" enterkeyhint="search" aria-describedby="docs-count"><p id="docs-count" class="docs-count" role="status">Quick suggestions</p><div class="docs-found"></div></div>` : '';
     const body = id ? `<div class="docs-pdf"><iframe title="Documentation PDF" src="https://drive.google.com/file/d/${id}/preview" loading="lazy"></iframe></div>`
-      : docs.length ? `<div class="docs-list">${docs.map((t, n) => `<details${n ? '' : ' open'}><summary>${esc(t.title)}</summary><div class="doc-content">${t.html}</div></details>`).join('')}</div>`
+      : docs.length ? `<div class="docs-list">${docs.map((t, n) => `<details${n ? '' : ' open'}${n > 4 ? ' class="docs-rest"' : ''}><summary>${esc(t.title)}</summary><div class="doc-content">${t.html}</div></details>`).join('')}</div>${docs.length > 5 ? `<div class="peek-actions docs-more">${more(d)}</div>` : ''}`
       : d.failed ? `<div class="docs-empty">${missing}</div>` : `<p class="docs-empty">The full documentation is being written.${guide.length ? ' Until then, search covers the how-to guide.' : ''}</p>`;
     queueMicrotask(() => find(''));
     return search + body;
@@ -116,7 +118,7 @@ window.waLink = v => {
   };
   const openTopic = t => {
     let el;
-    if (t.from === 'Documentation') { el = document.querySelectorAll('.docs-list details')[t.n]; el.open = true; }
+    if (t.from === 'Documentation') { el = document.querySelectorAll('.docs-list details')[t.n]; el.open = true; el.classList.remove('docs-rest'); }
     else {
       const guide = document.querySelector('#guide'), more = guide.querySelector('[data-more]');
       guide.classList.add('open'); if (more) more.textContent = 'Show less';
@@ -139,7 +141,7 @@ window.waLink = v => {
     e.preventDefault(); openTopic(own.find(t => id && (t.ids || []).includes(decodeURIComponent(id))) || own[0]);
   });
   addEventListener('click', e => { const b = e.target.closest('[data-topic]'); if (b) openTopic(topics[b.dataset.topic]); });
-  const icons = [[/buy/i, 'M6 8h12l1 12H5zM9 8a3 3 0 016 0'], [/send/i, 'M21 3L3 11l7 3 3 7z'], [/learn|guide/i, 'M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2'], [/download/i, 'M12 3v12M7 10l5 5 5-5M5 21h14'], [/support/i, 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 17h.01M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4'], [/doc/i, 'M6 2h9l5 5v15H6zM9 13h8M9 17h8'], [/touch|chat|talk/i, 'M4 5h16v11H9l-5 4z'], [/./, 'M5 12h14M13 6l6 6-6 6']];
+  const icons = [[/buy/i, 'M6 8h12l1 12H5zM9 8a3 3 0 016 0'], [/send/i, 'M21 3L3 11l7 3 3 7z'], [/learn|guide|load/i, 'M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2'], [/download/i, 'M12 3v12M7 10l5 5 5-5M5 21h14'], [/support/i, 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 17h.01M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4'], [/doc/i, 'M6 2h9l5 5v15H6zM9 13h8M9 17h8'], [/touch|chat|talk/i, 'M4 5h16v11H9l-5 4z'], [/./, 'M5 12h14M13 6l6 6-6 6']];
   const decorate = () => {
     document.querySelectorAll('.button').forEach(b => {
       const text = b.textContent.trim();
@@ -148,11 +150,11 @@ window.waLink = v => {
     });
   };
   const zoom = () => {
-    const full = document.documentElement.clientWidth, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = document.documentElement, full = root.getBoundingClientRect().width, z = +getComputedStyle(root).zoom || 1, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.latest-window').forEach(el => {
       if (still || (el.matches('.latest-window') && full > 900)) return el.style.margin = '';
       const p = el.parentElement.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * .65)));
-      el.style.marginLeft = -p.left * t + 'px'; el.style.marginRight = -(full - p.right) * t + 'px';
+      el.style.marginLeft = -p.left * t / z + 'px'; el.style.marginRight = -(full - p.right) * t / z + 'px';
       el.style.width = 'auto'; el.style.maxWidth = 'none'; el.style.borderRadius = 18 * (1 - t) + 'px';
     });
   };
@@ -168,7 +170,7 @@ window.waLink = v => {
     const b = e.target.closest('[data-more]');
     if (!b) return;
     const open = b.closest('section').classList.toggle('open');
-    b.textContent = open ? 'Show less' : 'Learn more';
+    b.textContent = open ? 'Show less' : 'Load more';
   });
 })();
 

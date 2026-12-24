@@ -1168,7 +1168,7 @@ main,.footer{
 
 .hero{
   position:relative;
-  min-height:calc(100svh - var(--header));
+  min-height:calc(100svh/var(--z,1) - var(--header));
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -2000,7 +2000,7 @@ pre code{
   left:24px;
   bottom:24px;
   z-index:var(--z-popup);
-  width:min(360px,100vw - 32px);
+  width:min(360px,100vw/var(--z,1) - 32px);
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
