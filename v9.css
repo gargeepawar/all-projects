@@ -157,10 +157,31 @@ html,body{overflow-x:clip}
   .help-card{align-content:center}
   .about{position:relative}
   .about>:not(.think){max-width:480px}
-  .about>.think{display:block;position:absolute;right:0;top:50%;translate:0 -50%;width:min(440px,calc(100% - 510px));height:auto}
+  .about>.think{display:block;position:absolute;right:0;top:50%;translate:0 -50%;width:min(400px,calc(100% - 540px))}
 }
+/* "How I think": hairline circles, one blue dot, a slow highlight */
 .think svg{display:block;width:100%;height:auto}
-.think g circle{animation:light 6s calc(var(--i)*2s) infinite}
-.think .orbit{transform-box:fill-box;transform-origin:center;animation:orbit 8s linear infinite}
-@keyframes orbit{to{rotate:1turn}}
-@keyframes light{0%,25%{fill-opacity:.42;stroke-width:3.5}40%,90%{fill-opacity:.14;stroke-width:1.5}100%{fill-opacity:.42;stroke-width:3.5}}
+.think g circle{fill:none;stroke:#cfd3d1;stroke-width:1;animation:trace 9s calc(var(--i)*3s) infinite}
+.think text{font-size:14px;font-weight:700;fill:var(--ink)}
+.think .sub{font-size:12px;font-weight:500;fill:var(--muted)}
+.think .core{fill:var(--blue-deep)}
+@keyframes trace{8%,30%{stroke:#2f5796}42%{stroke:#cfd3d1}}
+@media(prefers-reduced-motion:reduce){.think circle{animation:none!important}}
+
+/* v13: desktop scale up about 12% */
+@media(min-width:1001px){
+  html{font-size:18px}
+  :root{--max:1240px}
+  body{font-size:16px}
+  .hero h1{font-size:clamp(40px,4vw,58px)}
+  .hero-copy,.detail-lead{font-size:17px}
+  .section-heading h2,.about h2{font-size:41px}
+  .contact-panel h2{font-size:47px}
+  .detail h1,.form-page h1{font-size:62px}
+  .product-row.product-row{grid-template-columns:repeat(3,minmax(0,360px))}
+  .product-info h3{font-size:20px!important}
+  .product-info p{font-size:14.5px}
+  .product-info .button{font-size:13.5px}
+  .detail-bottom h2{font-size:23px}
+  .detail-bottom>div>p,.doc-content p,.doc-content li,.form-head p{font-size:15px}
+}
