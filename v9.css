@@ -266,3 +266,8 @@ html body .section-heading h2,html body .about h2,html body .contact-panel h2,ht
 html body .product-info p,html body .latest-info p,html body .help-card p{font-size:var(--t-small)!important}
 html body .detail-lead,html body .hero-copy{font-size:var(--t-lead)!important}
 html body .detail-bottom>div>p,html body .doc-content p,html body .doc-content li,html body .section-help{font-size:var(--t-body)!important}
+
+/* v22: graphic under the contact heading */
+.flow{display:block;width:100%;max-width:420px;height:auto;margin:24px 0 4px;overflow:visible}
+.flow text{font-size:13px;font-weight:700;fill:#d5dade}
+@media(prefers-reduced-motion:reduce){.flow>circle{display:none}}
