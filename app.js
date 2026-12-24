@@ -2,7 +2,7 @@
   const S = window.SITE || {}, $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const web = u => /^https?:\/\//i.test(u || '') ? u : '';
-  const img = v => { const u = String(v || '').replace(/^assets\//, ''); return esc(web(u) || (/^[\w./-]+$/.test(u || '') ? u : 'project-placeholder.svg')); };
+  const img = v => { const u = String(v || '').split(',')[0].trim().replace(/^assets\//, ''); return esc(web(u) || (/^[\w./-]+$/.test(u || '') ? u : 'project-placeholder.svg')); };
   const page = p => 'product.html?slug=' + encodeURIComponent(p.slug);
   const buy = (p, cls) => `<a class="${cls}" href="${esc(web(p.buy_url) || web(p.theme_url) || 'index.html?buy=' + encodeURIComponent(p.slug) + '#contact')}">Buy now</a>`;
   const post = async data => (await fetch(S.scriptUrl, { method: 'POST', body: JSON.stringify(data) })).json();
@@ -34,10 +34,8 @@
     if (!p) host.innerHTML = '<section class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="empty-state">That project was not found. <a href="index.html#work">See all projects</a></div></section>';
     else {
       document.title = p.title + ' — Gargee Pawar';
-      $('.header-nav').innerHTML = '<a href="index.html#work">Projects</a><a href="#support">Support</a><a href="#docs">Docs</a>';
-      $('.header-inner > .button').outerHTML = buy(p, 'button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-dark bg-[#111519] text-white rounded-md button-small');
       host.innerHTML = `<section id="overview" class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="detail-top grid grid-cols-[minmax(0,1fr)_270px] gap-10 items-end"><div><span class="tag inline-block text-xs font-bold text-[#2f5796] bg-[#e8eef6] rounded-full px-3 py-1"><span style="text-transform:capitalize">${esc(String(p.type).toLowerCase())}</span></span><h1>${esc(p.title)}<span class="brand-dot">.</span></h1><p class="detail-lead">${esc(p.description)}</p></div><div class="detail-buy">${p.price ? `<p class="price price-big">${esc(p.price)}</p>` : ''}${buy(p, 'button button-blue button-big inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#2f5796] text-white rounded-md')}<div class="card-actions flex flex-wrap gap-2.5"><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#support">Support</a><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#docs">Docs</a></div></div></div>
-<div class="detail-preview"><img src="${img(p.image)}" alt="${esc(p.title)} preview"></div>
+<div class="detail-preview slider"><div class="slides">${String(p.image || '').split(',').map(x => `<div class="slide"><img src="${img(x)}" alt="${esc(p.title)} preview"></div>`).join('')}</div>${String(p.image).includes(',') ? '<button type="button" class="slide-btn prev" aria-label="Previous image">←</button><button type="button" class="slide-btn next" aria-label="Next image">→</button>' : ''}</div>
 <div class="detail-bottom grid grid-cols-[minmax(0,1fr)_270px] gap-x-20 gap-y-10"><div><h2>About this product</h2><p class="section-help">What it is and what it is built with.</p><p>${esc(p.about || p.description)}</p><div class="skill-list flex flex-wrap gap-2 mt-8">${String(p.technologies || '').split(',').filter(t => t.trim()).map(t => `<span>${esc(t.trim())}</span>`).join('')}</div></div><div class="product-actions grid gap-2.5 content-start">${buy(p, 'button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-dark bg-[#111519] text-white rounded-md')}<a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 text-sm font-bold button-outline bg-white rounded-[14px] border" href="#support">Support</a><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 text-sm font-bold button-outline bg-white rounded-[14px] border" href="#docs">Docs</a>${web(p.theme_url) && web(p.buy_url) ? `<a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="${esc(p.theme_url)}" target="_blank" rel="noopener">Shopify theme page</a>` : ''}${web(p.live_url) ? `<a class="button button-outline inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-white border-[#cfd3d1] rounded-[14px]" href="${esc(p.live_url)}" target="_blank" rel="noopener">View live site</a>` : ''}</div></div><p class="section-note">Preview shown for reference. Your store content and branding make it yours.</p></section>
 <section class="support wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="support"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How can I help?</h2><p class="section-help">Send a question, or open the guide or documentation.</p></div><div class="support-grid"><form class="contact-form card grid gap-4 content-start min-w-0" data-form data-product-title="${esc(p.title)}">${fields('What do you need help with?')}</form><div class="help-links"><a class="help-card" href="#guide"><strong>How-to guide</strong><span>Set it up step by step. Open to everyone.</span><em>Read the guide ↓</em></a><a class="help-card help-dark" href="#docs"><strong>Documentation</strong><span>For buyers. The password is in your theme folder.</span><em>Unlock documentation ↓</em></a></div></div><p class="section-note">Include your store link and what you expected to happen, so I can help faster.</p></section>
 <section class="guide wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="guide"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How-to guide</h2><p class="section-help">Follow these steps to set up your product.</p></div><div class="doc-content">${format(p.guide) || '<p>The guide is being written.</p>'}</div><p class="section-note">Stuck on a step? Send a support request and mention where you stopped.</p></section>
@@ -99,6 +97,7 @@
   const item = (href, label, d, cls = '') => `<a class="${cls}" href="${esc(href)}">${icon(d)}<span>${label}</span></a>`;
   /* Header: centred menu with icons, and Let's talk on the right. */
   const paths = { Projects: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', About: 'M12 8a4 4 0 100-8 4 4 0 000 8zM4 22a8 8 0 0116 0', Support: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9 9a3 3 0 116 0c0 2-3 2-3 4M12 17h.01', Docs: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8' };
+  $('.header-nav').innerHTML = '<a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="support.html">Support</a>';
   document.querySelectorAll('.header-nav a').forEach(a => a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[a.textContent.trim()] || paths.Projects}"/></svg>`));
   const cta = $('.header-inner > .button');
   cta.outerHTML = `<a class="talk" href="${host ? 'index.html#contact' : '#contact'}">Let's talk <b>→</b></a>`;
@@ -125,7 +124,24 @@
     }
   }
 
+  const slider = $('.slider');
+  if (slider) {
+    const track = slider.querySelector('.slides');
+    slider.querySelectorAll('.slide-btn').forEach(b => b.addEventListener('click', () => {
+      const n = track.children.length, at = Math.round(track.scrollLeft / track.clientWidth);
+      track.scrollTo({ left: (at + (b.matches('.next') ? 1 : n - 1)) % n * track.clientWidth, behavior: 'smooth' });
+    }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const zoom = () => {
+        const r = slider.getBoundingClientRect(), t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+        slider.style.setProperty('--zoom', (1 + t * .25).toFixed(3));
+      };
+      addEventListener('scroll', zoom, { passive: true }); zoom();
+    }
+  }
+  $('.loader')?.classList.add('done');
+
   /* Animations start once the content exists. */
-  const s = document.createElement('script'); s.src = 'script.js'; document.body.append(s);
+  const s = document.createElement('script'); s.src = 'script.js?v=7'; document.body.append(s);
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })();

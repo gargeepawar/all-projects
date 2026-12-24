@@ -2510,7 +2510,7 @@ h1,h2,h3{font-weight:800}
 .hero h1,.detail h1,.form-page h1{font-weight:800!important}
 .section-help{width:100%;margin:8px 0 18px;font-size:14px;line-height:1.7;color:var(--muted);letter-spacing:0;font-weight:400}
 .contact-panel .section-help{color:#b4babd}
-.detail-buy .card-actions{flex-direction:column;align-items:stretch}
+.detail-buy .card-actions{flex-direction:row}.detail-buy .card-actions .button{flex:1;width:auto}
 .detail-buy .button,.product-actions .button{width:100%}
 .bottom-nav{display:none}
 @media(max-width:760px){
@@ -2547,10 +2547,35 @@ h1,h2,h3{font-weight:800}
   .site-header .header-inner{padding:0 8px 0 18px}
 }
 
-/* phones: forms and content boxes run edge to edge; the scroll guide sits in their left padding */
+
+/* tighter spacing between heading, description and content */
+.work,.about,.support,.guide,.docs,.contact,.detail,.form-page{padding-top:40px!important;padding-bottom:28px!important}
+.section-heading{margin-bottom:14px!important;gap:6px!important}
+.section-heading h2,.about h2,.contact-panel h2{margin:0!important}
+.eyebrow{margin-bottom:6px}.section-help{margin:6px 0 0!important}.section-note{margin-top:14px}
+.about-grid,.contact-panel,.detail-bottom{row-gap:16px!important}
+.skill-list{margin-top:14px!important}
+/* image slider with zoom on scroll */
+.detail-preview.slider{container-type:normal;position:relative;margin:18px 0!important}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;container-type:size}
+.slide img{scale:var(--zoom,1)}
+.detail-preview .slide:hover img{transform:translateY(min(0px,calc(100cqh - 100%)))}
+.slide-btn{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border:0;border-radius:50%;background:#fffffff0;box-shadow:0 4px 14px #0002;cursor:pointer}
+.slide-btn.prev{left:10px}.slide-btn.next{right:10px}
+/* loading screen: hides itself after 9s even if a script fails */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;background:#f7f7f5;font-weight:800;animation:giveup 0s 9s forwards;transition:opacity .4s,visibility .4s}
+.loader i{width:34px;height:34px;border-radius:50%;border:3px solid #dbe4f1;border-top-color:#2f5796;animation:spin .8s linear infinite}
+.loader.done{opacity:0;visibility:hidden}
+@keyframes spin{to{rotate:1turn}}@keyframes giveup{to{visibility:hidden}}
 @media(max-width:760px){
-  .support-grid,.docs-lock{grid-template-columns:minmax(0,1fr)!important}
-  .contact-panel,.contact-form.card,.docs-lock,.doc-content,.detail-preview,.help-card{margin-left:-40px!important;margin-right:-18px!important;border-radius:0!important;border-left:0;border-right:0;max-width:none}
-  .contact-panel,.contact-form.card,.docs-lock,.doc-content,.help-card{padding-left:36px!important;padding-right:18px!important}
+  .wrap{width:95%!important;margin-left:auto!important;margin-right:auto!important}
+  .site-header{width:95%!important}.site-header .header-inner{width:100%!important}
+  main>section:not(.wrap){width:95%;margin-inline:auto}
+  main .wrap{padding-left:22px!important}
+  .contact-panel,.contact-form.card,.docs-lock,.doc-content,.help-card{padding-left:24px!important;padding-right:14px!important}
   .contact-panel .contact-form{margin:0!important}
+  .detail-top,.detail-bottom{gap:14px!important}
+  .hero{min-height:0!important}
 }
+.contact-links:not(:has(a)){display:none}
