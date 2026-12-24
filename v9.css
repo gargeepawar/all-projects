@@ -199,3 +199,18 @@ html,body{overflow-x:clip}
   .detail-bottom>div>p{font-size:17px;line-height:1.8}
   .detail-bottom .skill-list span{font-size:14px}
 }
+
+/* v16: comfortable reading rhythm on desktop, custom scrollbar */
+@media(min-width:1001px){
+  body{line-height:1.75}
+  .hero-copy,.detail-lead,.section-help,.about>p,.detail-bottom>div>p,.doc-content p,.doc-content li,.form-head p{line-height:1.8}
+  .product-info p,.latest-info p{line-height:1.7}
+}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#f7f7f5}
+::-webkit-scrollbar-thumb{background:#b9c4d6;border:3px solid #f7f7f5;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#2f5796}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:#b9c4d6 #f7f7f5}}
+/* No scrollbar while the loader is showing */
+html:has(.loader:not(.done)){scrollbar-width:none}
+html:has(.loader:not(.done))::-webkit-scrollbar{display:none}

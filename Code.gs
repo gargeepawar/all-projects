@@ -52,8 +52,31 @@ function allow(key, max) {
 function docs(d) {
   if (!allow('docs:' + String(d.slug).slice(0, 80), 10)) return out({ ok: false, error: 'Too many tries. Wait 10 minutes.' });
   const p = projects().find(x => x.slug === d.slug);
-  if (!p || !p.docs_password || p.docs_password !== String(d.password)) return out({ ok: false, error: 'That password is not right.' });
+  if (!p || !p.docs_password || !matches(String(d.password), p.docs_password)) return out({ ok: false, error: 'That password is not right.' });
+  const file = String(p.documentation).match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  if (file) return out({ ok: true, pdf: Utilities.base64Encode(DriveApp.getFileById(file[1]).getBlob().getBytes()) });
   return out({ ok: true, content: p.documentation });
+}
+
+/* Passwords are stored as salted hashes: sha256$salt$hash */
+function hash(password, salt) {
+  let v = salt + password;
+  for (let i = 0; i < 1000; i++) v = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v + salt, Utilities.Charset.UTF_8));
+  return 'sha256$' + salt + '$' + v;
+}
+const matches = (typed, saved) => saved.indexOf('sha256$') === 0 ? hash(typed, saved.split('$')[1]) === saved : typed === saved;
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Portfolio').addItem('Protect passwords', 'protectPasswords').addToUi();
+}
+
+function protectPasswords() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Projects');
+  const values = sheet.getDataRange().getValues(), col = values[0].indexOf('docs_password');
+  values.slice(1).forEach((row, i) => {
+    const p = String(row[col]);
+    if (p && p.indexOf('sha256$') !== 0) sheet.getRange(i + 2, col + 1).setValue(hash(p, Utilities.getUuid()));
+  });
 }
 
 const clean = (v, max) => String(v || '').trim().slice(0, max);
@@ -82,12 +105,12 @@ function send(to, subject, title, intro, details, message, replyTo) {
   const lines = s => esc(s).replace(/\n/g, '<br>');
   const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<style>@media(min-width:620px){.o{padding:32px 16px!important}.c{border-radius:22px!important}}</style></head>'
-    + '<body style="margin:0;padding:0;background:#f7f7f5;font-family:Manrope,Arial,sans-serif"><table width="100%" cellpadding="0" cellspacing="0"><tr><td class="o" align="center">'
-    + '<table class="c" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff"><tr><td align="left" style="padding:28px 20px;color:#151719">'
+    + '<body style="margin:0;padding:0;background:#0b0d0f;font-family:Manrope,Arial,sans-serif"><table width="100%" cellpadding="0" cellspacing="0"><tr><td class="o" align="center">'
+    + '<table class="c" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#171c20"><tr><td align="left" style="padding:28px 20px;color:#ffffff">'
     + '<b style="font-size:19px">Gargee Pawar<span style="color:#7398d0">.</span></b><h1 style="font-size:28px;margin:28px 0 12px">' + esc(title) + '</h1>'
-    + '<p style="color:#62676a;line-height:1.7">' + esc(intro) + '</p>'
+    + '<p style="color:#c3c9ce;line-height:1.7">' + esc(intro) + '</p>'
     + (details ? '<p style="line-height:1.9"><b>' + lines(details) + '</b></p>' : '')
-    + (message ? '<div style="padding:18px;background:#e8eef6;border-radius:14px;line-height:1.7">' + lines(message) + '</div>' : '')
+    + (message ? '<div style="padding:18px;background:#222a30;border-radius:14px;line-height:1.7">' + lines(message) + '</div>' : '')
     + '</td></tr></table></td></tr></table></body></html>';
   const mail = { to: to, subject: subject, htmlBody: html, body: [title, intro, details, message].filter(Boolean).join('\n\n'), name: 'Gargee Pawar' };
   if (replyTo) mail.replyTo = replyTo;
