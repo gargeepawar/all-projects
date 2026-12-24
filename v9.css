@@ -278,10 +278,33 @@ html body .detail-bottom>div>p,html body .doc-content p,html body .doc-content l
 .doc-content pre{overflow-x:auto}
 .doc-content a{color:#2f5796;text-decoration:underline}
 
-/* v34: the whole website is shown a little larger. Change 1.08 to adjust (1 = original size). */
+/* v34: website size on every screen. 1 = original size. */
 :root{--z:1}
 @supports(zoom:1){:root{--z:1.08}html{zoom:var(--z)}}
 
 /* v35: lower product picture on the homepage */
 .product-row.product-row .product-card .product-image{aspect-ratio:16/9}
 @media(min-width:1001px){.product-row.count-1 .product-card .product-image{aspect-ratio:auto;height:400px}}
+
+/* v36: slow, smooth picture scroll on hover. The time (--scroll) is set from the picture height in v9.js. */
+.product-image.product-image img,.latest-image.latest-image img,.detail-preview.detail-preview img{transition:transform 1.4s cubic-bezier(.3,0,.2,1)}
+@media(hover:hover){.product-card:hover .product-image.product-image img,.latest-window:hover .latest-image.latest-image img,.detail-preview.detail-preview:hover img{transition:transform var(--scroll,14s) cubic-bezier(.3,.2,.7,.9);will-change:transform}}
+@media(prefers-reduced-motion:reduce){.product-image.product-image img,.latest-image.latest-image img,.detail-preview.detail-preview img{transform:none!important;transition:none!important}}
+
+/* v37: breadcrumbs */
+.crumbs{position:relative;z-index:1;margin:0 0 20px;font-size:13px;line-height:1.5}
+.crumbs ol{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;color:#62676a}
+.crumbs li+li::before{content:"/";margin:0 10px;color:#a3aab1}
+.crumbs a{padding:8px 0;color:#2f5796;font-weight:600;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+/* The how-to guide is dark, the documentation stays white */
+html body .guide .doc-content{background:#171c20;border-color:#171c20;color:#c5cbd0}
+html body .guide .doc-content :is(p,li,td){color:#c5cbd0}
+html body .guide .doc-content :is(h3,strong,code,th){color:#fff}
+.guide .doc-content a,.guide .doc-content li::marker{color:#a9c3ea}
+.guide .doc-content code,.guide .doc-content th{background:#2a3238}.guide .doc-content :is(th,td){border-color:#424d56}
+.guide:not(.open) .peek{position:relative;-webkit-mask:none;mask:none;border-radius:10px}
+.guide:not(.open) .peek:has(.doc-content)::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#171c2000,#171c20)}
+/* Easier to read small text */
+html body .eyebrow,html body .section-note,html body .hero-meta span{color:#5c6164}
+html body .contact .eyebrow,html body .contact-panel .eyebrow{color:#a3abb1}

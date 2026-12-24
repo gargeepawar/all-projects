@@ -1,5 +1,5 @@
 /* Website header, footer, short first page and search for the guide and documentation pages. Screen only: the PDF/print layout is untouched. */
-.site-header,.site-footer,.find{display:none}
+.site-header,.site-footer,.find,.crumbs{display:none}
 @media screen{
 html{scroll-padding-top:104px}
 body{padding:0 20px;background:#f7f7f5}
@@ -14,8 +14,11 @@ body{padding:0 20px;background:#f7f7f5}
 .site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;width:100%;max-width:1120px;margin:0 auto;padding:28px 0;border-top:1px solid #e6e8e6;color:#62676a;font-size:14px}
 .site-footer>a:last-child{padding:12px 0;color:inherit;text-decoration:none}
 .sheet{border-radius:14px}
+.crumbs{display:block;width:100%;max-width:900px;margin:14px auto 6px;font-size:14px;line-height:1.5}
+.crumbs ol{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none}.crumbs li{display:flex;align-items:center;margin:0;color:#59616c}
+.crumbs li+li::before{content:"/";margin:0 10px;color:#a3aab1}.crumbs a{padding:8px 0;font-weight:600;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 /* First page: about half of the screen */
-.cover.sheet{position:relative;z-index:20;min-height:max(50vh,400px);margin-top:20px;padding:26px 44px 22px}
+.cover.sheet{position:relative;z-index:20;min-height:max(50vh,400px);margin-top:0;padding:26px 44px 22px}
 .cover .top{gap:4px 24px}.cover .top .brand{display:none}
 .cover .top a{padding:10px 0}.cover .top a[aria-current]{box-shadow:inset 0 -2px #2f5597}
 .cover .mid{padding:20px 0}
@@ -43,11 +46,12 @@ body{padding:0}
 .header-inner{grid-template-columns:1fr auto;padding:0 9px 0 18px}.header-nav{display:none}
 .site-header .brand{font-size:18px}
 .sheet{border-radius:0}
-.cover.sheet{margin-top:12px;padding:12px 20px 18px;background:none;min-height:50vh}
+.crumbs{width:calc(100% - 40px);margin:10px auto 0;font-size:13px}.crumbs li+li::before{margin:0 7px}
+.cover.sheet{margin-top:0;padding:4px 20px 18px;background:none;min-height:50vh}
 .cover .top{gap:0 18px}.cover .mid{padding:14px 0}
 .cover h1{font-size:30px;margin-bottom:8px}.cover .mid p{font-size:16px}.find{margin-top:16px}
-.cover .foot{gap:2px 24px}.cover .foot a{padding:10px 0}
+.cover .foot{gap:2px 24px}
 .site-footer{width:calc(100% - 40px)}
 }
 @media(prefers-reduced-motion:reduce){.find-hit{animation:none}}
-@media print{.toc h2{margin-bottom:14px}.toc a{padding:7px 0}.toc a::after{content:none}.foot a{display:none}}
+@media print{.toc h2{margin-bottom:14px}.toc a{padding:7px 0}.toc a::after{content:none}}

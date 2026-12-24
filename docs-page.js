@@ -50,3 +50,4 @@
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) show(false); });
   document.addEventListener('focusin', e => { if (!e.target.closest('.find')) show(false); });
 })();
+document.querySelectorAll('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });

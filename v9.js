@@ -41,6 +41,7 @@ window.waLink = v => {
       if (x.matches('a[href^="http"]')) { x.target = '_blank'; x.rel = 'noopener'; }
       if (x.matches('img,iframe')) x.setAttribute('loading', 'lazy');
     });
+    all('table').forEach(x => { x.tabIndex = 0; });
     const level = ['h1', 'h2', 'h3', 'h4'].find(h => all(h).length > 1) || ['h2', 'h1', 'h3'].find(h => all(h).length) || 'h2';
     const heads = all(level).filter(h => squash(h.textContent)), out = [];
     const cut = (from, to, title) => {
@@ -116,6 +117,17 @@ window.waLink = v => {
     const open = b.closest('section').classList.toggle('open');
     b.textContent = open ? 'Show less' : 'Load more';
   });
+})();
+
+/* Pictures scroll on hover at the same calm speed, whatever their height. Raise SPEED to make it faster. */
+(() => {
+  const SPEED = 170;   // pixels per second
+  const set = img => {
+    const box = img.closest('.product-image,.latest-image,.detail-preview');
+    if (box) img.style.setProperty('--scroll', Math.min(60, Math.max(4, (img.offsetHeight - box.clientHeight) / SPEED)).toFixed(1) + 's');
+  };
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') set(e.target); }, true);
+  addEventListener('resize', () => document.querySelectorAll('.product-image img,.latest-image img,.detail-preview img').forEach(set));
 })();
 
 // Keep floating boxes off the first screen (CSS applies this on desktop only)
