@@ -7,17 +7,17 @@
   const buy = (p, cls) => `<a class="${cls}" href="${esc(web(p.buy_url) || web(p.theme_url) || 'index.html?buy=' + encodeURIComponent(p.slug) + '#contact')}">Buy now</a>`;
   const post = async data => (await fetch(S.scriptUrl, { method: 'POST', body: JSON.stringify(data) })).json();
 
-  /* Projects come from the Google Sheet; the JSON file is the backup. */
-  let list = [];
+  /* Projects come only from the Projects tab of the Google Sheet. */
+  let list = [], failed = false;
   try {
     if (!S.scriptUrl) throw 0;
-    const r = await (await fetch(S.scriptUrl + '?action=projects', { signal: AbortSignal.timeout(6000) })).json();
-    if (!r.ok || !r.projects.length) throw 0;
+    const r = await (await fetch(S.scriptUrl + '?action=projects', { signal: AbortSignal.timeout(15000) })).json();
+    if (!r.ok) throw 0;
     list = r.projects;
-  } catch { try { list = await (await fetch('products.json')).json(); } catch {} }
+  } catch { failed = true; }
 
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  const format = text => String(text || '').split('```').map((part, n) => n % 2 ? `<pre><code>${esc(part.trim())}</code></pre>` :
+  const format = text => String(text || '').split('```').map((part, n) => n % 2 ? `<pre><code>${esc(part.replace(/^[a-z]+\r?\n/i, '').trim())}</code></pre>` :
     part.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
       let m;
       if ((m = l.match(/^#{1,3}\s+(.+)/))) return `<h3>${inline(m[1])}</h3>`;
@@ -31,15 +31,16 @@
   const host = $('[data-product]');
   if (host) {
     const p = list.find(x => x.slug === slug);
-    if (!p) host.innerHTML = '<section class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="empty-state">That project was not found. <a href="index.html#work">See all projects</a></div></section>';
+    if (!p) host.innerHTML = `<section class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="empty-state">${failed ? 'This project could not load. Please refresh the page.' : 'That project was not found.'} <a href="index.html#work">See all projects</a></div></section>`;
     else {
+      const [guide, docs] = await Promise.all([window.readDoc(p.guide, format), window.readDoc(p.documentation, format)]);
       document.title = p.title + ' — Gargee Pawar';
       host.innerHTML = `<section id="overview" class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto"><div class="detail-top grid grid-cols-[minmax(0,1fr)_270px] gap-10 items-end"><div><span class="tag inline-block text-xs font-bold text-[#2f5796] bg-[#e8eef6] rounded-full px-3 py-1"><span style="text-transform:capitalize">${esc(String(p.type).toLowerCase())}</span></span><h1>${esc(p.title)}<span class="brand-dot">.</span></h1><p class="detail-lead">${esc(p.description)}</p></div><div class="detail-buy">${p.price ? `<p class="price price-big">${esc(p.price)}</p>` : ''}${buy(p, 'button button-blue button-big inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#2f5796] text-white rounded-md')}<div class="card-actions flex flex-wrap gap-2.5"><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#support">Support</a><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#docs">Docs</a></div></div></div>
 <div class="detail-preview slider"><div class="slides">${String(p.image || '').split(',').map(x => `<div class="slide"><img src="${img(x)}" alt="${esc(p.title)} preview"></div>`).join('')}</div>${String(p.image).includes(',') ? '<button type="button" class="slide-btn prev" aria-label="Previous image">←</button><button type="button" class="slide-btn next" aria-label="Next image">→</button>' : ''}</div>
 <div class="detail-bottom grid grid-cols-[minmax(0,1fr)_270px] gap-x-20 gap-y-10"><div><h2>About this product</h2><p class="section-help">What it is and what it is built with.</p><p>${esc(p.about || p.description)}</p><div class="skill-list flex flex-wrap gap-2 mt-8">${String(p.technologies || '').split(',').filter(t => t.trim()).map(t => `<span>${esc(t.trim())}</span>`).join('')}</div></div><div class="product-actions grid gap-2.5 content-start">${buy(p, 'button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-dark bg-[#111519] text-white rounded-md')}<a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 text-sm font-bold button-outline bg-white rounded-[14px] border" href="#support">Support</a><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 text-sm font-bold button-outline bg-white rounded-[14px] border" href="#docs">Docs</a>${web(p.theme_url) && web(p.buy_url) ? `<a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="${esc(p.theme_url)}" target="_blank" rel="noopener">Shopify theme page</a>` : ''}${web(p.live_url) ? `<a class="button button-outline inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-white border-[#cfd3d1] rounded-[14px]" href="${esc(p.live_url)}" target="_blank" rel="noopener">View live site</a>` : ''}</div></div><p class="section-note">Preview shown for reference. Your store content and branding make it yours.</p></section>
-<section class="support wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="support"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How can I help?</h2><p class="section-help">Send a question, or open the guide or documentation.</p></div><div class="support-grid"><form class="contact-form card grid gap-4 content-start min-w-0" data-form data-product-title="${esc(p.title)}"><div class="form-head"><h3>Send a support request</h3><p>Tell me what happened and I’ll reply by email.</p></div>${fields('What do you need help with?')}</form><div class="help-links"><a class="help-card" href="#guide"><strong>How-to guide</strong><span>Set it up step by step. Open to everyone.</span><em>Read the guide ↓</em></a><a class="help-card help-dark" href="#docs"><strong>Documentation</strong><span>For buyers. The password is in your theme folder.</span><em>Unlock documentation ↓</em></a></div></div><p class="section-note">Include your store link and what you expected to happen, so I can help faster.</p></section>
-<section class="guide wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="guide"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How-to guide</h2><p class="section-help">Follow these steps to set up your product.</p></div>${window.guideBlock(p.guide, format(p.guide))}<p class="section-note">Stuck on a step? Send a support request and mention where you stopped.</p></section>
-<section class="docs wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="docs"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>Documentation</h2><p class="section-help">Enter your buyer password to open the technical details.</p></div><form class="docs-lock card grid grid-cols-2 gap-x-14 gap-y-6 items-center" data-docs><div><h3>For buyers</h3><p>Your password is in the theme folder you bought.</p></div><div class="docs-field"><label>Password<input type="password" name="password" required></label><button class="button button-dark inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#111519] text-white rounded-md" data-busy="Checking…">Unlock</button></div></form><p class="section-note">Documentation is for buyers. Please keep your password private.</p></section>
+<section class="support wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="support"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How can I help?</h2><p class="section-help">Send a question, or open the guide or documentation.</p></div><div class="support-grid"><form class="contact-form card grid gap-4 content-start min-w-0" data-form data-product-title="${esc(p.title)}"><div class="form-head"><h3>Send a support request</h3><p>Tell me what happened and I’ll reply by email.</p></div>${fields('What do you need help with?')}</form><div class="help-links"><a class="help-card" href="#guide"><strong>How-to guide</strong><span>Set it up step by step. Open to everyone.</span><em>Read the guide ↓</em></a><a class="help-card help-dark" href="#docs"><strong>Documentation</strong><span>Search the technical details. Open to everyone.</span><em>Search documentation ↓</em></a></div></div><p class="section-note">Include your store link and what you expected to happen, so I can help faster.</p></section>
+<section class="guide wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="guide"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>How-to guide</h2><p class="section-help">Follow these steps to set up your product.</p></div>${window.guideBlock(guide)}<p class="section-note">Stuck on a step? Send a support request and mention where you stopped.</p></section>
+<section class="docs wrap w-[min(100%-var(--gutter)*2,var(--max))] mx-auto" id="docs"><div class="section-heading flex flex-wrap justify-between items-end gap-3.5 mb-9"><h2>Documentation</h2><p class="section-help">Search for a topic or pick a suggestion.</p></div>${window.docsBlock(guide, docs)}<p class="section-note">Can’t find the answer? <a href="#support">Send a support request</a>.</p></section>
 `;
     }
   } else if ($('[data-support]')) {
@@ -56,13 +57,13 @@
       const row = list.slice(i, i + 3);
       rows += `<div class="product-row count-${row.length}">` + row.map(p => `<article class="product-card"><a class="product-image" href="${page(p)}" tabindex="-1" aria-hidden="true"><img src="${img(p.image)}" alt=""><span class="card-type"><span style="text-transform:capitalize">${esc(String(p.type).toLowerCase())}</span></span></a><div class="product-info flex-1 flex flex-col p-5"><div class="product-title flex flex-wrap justify-between items-baseline gap-x-3.5 gap-y-1"><h3><a href="${page(p)}">${esc(p.title)}</a></h3>${p.price ? `<span class="price">${esc(p.price)}</span>` : ''}</div><p>${esc(p.description)}</p><div class="card-actions flex flex-wrap gap-2.5">${buy(p, 'button button-dark inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#111519] text-white rounded-md')}<a class="button button-outline inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-white border-[#cfd3d1] rounded-[14px]" href="${page(p)}">Explore</a></div></div></article>`).join('') + '</div>';
     }
-    $('.product-grid').innerHTML = rows || '<div class="empty-state">New projects are on the way.</div>';
+    $('.product-grid').innerHTML = rows || `<div class="empty-state">${failed ? 'Projects could not load. Please refresh the page.' : 'New projects are on the way.'}</div>`;
     const sel = $('select[name=topic]'), wanted = new URLSearchParams(location.search).get('buy');
     list.forEach(p => sel.add(new Option('Buying ' + p.title, 'buy:' + p.slug, false, p.slug === wanted), sel.options.length - 1));
     const bought = list.find(p => p.slug === wanted);
     if (bought) $('textarea[name=message]').value = `Hi, I'd like to buy ${bought.title}.`;
     const chat = $('.floating-chat');
-    if (S.whatsapp) chat.href = 'https://wa.me/' + S.whatsapp.replace(/\D/g, '');
+    if (window.waLink(S.whatsapp)) chat.href = window.waLink(S.whatsapp);
     if (S.email) $('.contact-links').innerHTML = `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`;
   }
 
@@ -75,13 +76,6 @@
     b.disabled = true;
     try {
       if (!S.scriptUrl) throw new Error('This form is not connected yet.');
-      if (f.matches('[data-docs]')) {
-        const r = await post({ action: 'docs', slug, password: d.password });
-        if (!r.ok) throw new Error(r.error);
-        if (r.pdf) return window.showPdf(f, r.pdf);
-        f.outerHTML = `<div class="doc-content">${format(r.content) || '<p>Documentation is being written.</p>'}</div><p><button type="button" class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" onclick="location.reload()">Lock again</button></p>`;
-        return;
-      }
       const topic = d.topic || '';
       const bought = list.find(p => 'buy:' + p.slug === topic);
       const r = await post({ action: 'form', kind: f.dataset.productTitle ? 'Support request' : bought ? 'Purchase request' : 'New enquiry', product: bought?.title || f.dataset.productTitle || '', name: d.name, email: d.email, message: d.message, website: d.website });
@@ -93,7 +87,7 @@
 
   /* Shop-style bottom bar on phones. */
   const current = host && list.find(p => p.slug === slug);
-  const wa = S.whatsapp ? 'https://wa.me/' + S.whatsapp.replace(/\D/g, '') : 'index.html#contact';
+  const wa = window.waLink(S.whatsapp) || 'index.html#contact';
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const item = (href, label, d, cls = '') => `<a class="${cls}" href="${esc(href)}">${icon(d)}<span>${label}</span></a>`;
   /* Header: text menu, with the current page underlined. */
@@ -149,5 +143,5 @@
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   await new Promise(done => setTimeout(done, Math.max(0, 1600 - performance.now())));
   $('.loader')?.classList.add('done');
-  const s = document.createElement('script'); s.src = 'script.js?v=11'; document.body.append(s);
+  const s = document.createElement('script'); s.src = 'script.js?v=12'; document.body.append(s);
 })();

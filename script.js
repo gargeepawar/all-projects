@@ -98,7 +98,7 @@
   }
 
   /* 3. Content fades in as it is reached. */
-  const reveals = $$('.hero-copy,.hero-actions,.section-heading,.product-card,.about-grid,.skill-list,.contact-panel,.detail-preview,.support-grid>*,.docs-lock');
+  const reveals = $$('.hero-copy,.hero-actions,.section-heading,.product-card,.about-grid,.skill-list,.contact-panel,.detail-preview,.support-grid>*,.docs-search');
   if (calm || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('in-view'));
   else {
     const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in-view'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -35px 0px' });
@@ -177,7 +177,7 @@
   }
 
   /* 6. Keep floating buttons and the popup off the forms. */
-  const forms = $$('.contact-form,.docs-lock,.form-done');
+  const forms = $$('.contact-form,.docs-search,.form-done');
   if (forms.length && 'IntersectionObserver' in window) {
     const inView = new Set();
     const io = new IntersectionObserver(list => {
