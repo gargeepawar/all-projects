@@ -139,9 +139,9 @@
       addEventListener('scroll', zoom, { passive: true }); zoom();
     }
   }
-  $('.loader')?.classList.add('done');
+  setTimeout(() => $('.loader')?.classList.add('done'), Math.max(0, 1300 - performance.now()));
 
   /* Animations start once the content exists. */
-  const s = document.createElement('script'); s.src = 'script.js?v=7'; document.body.append(s);
+  const s = document.createElement('script'); s.src = 'script.js?v=8'; document.body.append(s);
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })();
