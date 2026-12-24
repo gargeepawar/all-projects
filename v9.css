@@ -267,34 +267,7 @@ html body .product-info p,html body .latest-info p,html body .help-card p{font-s
 html body .detail-lead,html body .hero-copy{font-size:var(--t-lead)!important}
 html body .detail-bottom>div>p,html body .doc-content p,html body .doc-content li,html body .section-help{font-size:var(--t-body)!important}
 
-/* v31: documentation search, quick suggestions and topics */
-.docs-search{display:grid;gap:12px;padding:clamp(16px,3vw,28px)}
-.docs-search label{font-size:var(--t-h3)}
-.docs-count{margin:4px 0 0;font-size:var(--t-small);line-height:1.5;color:#62676a}
-.docs-chips{display:flex;flex-wrap:wrap;gap:8px}
-.docs-chips button{min-height:44px;padding:8px 16px;border:1px solid #cfd3d1;border-radius:999px;background:#fff;font-size:var(--t-small);font-weight:700;text-align:left;cursor:pointer}
-.docs-hit{display:grid;gap:4px;width:100%;padding:14px 0;border-top:1px solid #e6e8e6;text-align:left;cursor:pointer;overflow-wrap:anywhere}
-.docs-hit:last-child{padding-bottom:0}
-.docs-hit strong{font-size:15px;line-height:1.4}
-.docs-hit span{font-size:var(--t-body);line-height:1.6;color:#62676a}
-.docs-hit small{font-size:12px;color:#2f5796;font-weight:700}
-.docs-hit mark{background:#dbe5f4;color:inherit;border-radius:3px}
-.docs-chips button:hover{border-color:#2f5796;color:#2f5796}.docs-hit:hover strong{color:#2f5796}
-.docs-chips button:focus-visible,.docs-hit:focus-visible,.docs-list summary:focus-visible{outline:2px solid #2f5796;outline-offset:3px}
-.docs-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
-.docs-list details{border:1px solid #e6e8e6;border-radius:10px;background:#fff;scroll-margin-top:96px}
-.docs-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:12px clamp(16px,3vw,28px);font-size:15px;font-weight:700;line-height:1.4;cursor:pointer;list-style:none}
-.docs-list summary::-webkit-details-marker{display:none}
-.docs-list summary::after{content:"+";font-size:20px;font-weight:400;color:#2f5796}.docs-list [open]>summary::after{content:"\2212"}
-html body .docs-list .doc-content{padding:0 clamp(16px,3vw,28px) 20px!important;border:0;background:none}
-.docs-list pre{overflow-x:auto}
-.docs-empty{margin-top:16px;font-size:var(--t-body);line-height:1.65;color:#62676a}
-.docs-pdf{margin-top:16px}.docs-pdf iframe{display:block;width:100%;height:calc(75vh/var(--z));border:1px solid #e6e8e6;border-radius:10px}
 .section-note a{text-decoration:underline}
-#guide h3{scroll-margin-top:96px;outline:none}
-.docs-flash{animation:docs-flash 1.8s ease-out}
-@keyframes docs-flash{0%,40%{background-color:#dbe5f4}}
-@media(prefers-reduced-motion:reduce){.docs-flash{animation:none}}
 
 /* v32: content that comes from HTML files */
 .doc-content img,.doc-content video{max-width:100%;height:auto;margin:16px 0;border-radius:8px}
@@ -305,10 +278,10 @@ html body .docs-list .doc-content{padding:0 clamp(16px,3vw,28px) 20px!important;
 .doc-content pre{overflow-x:auto}
 .doc-content a{color:#2f5796;text-decoration:underline}
 
-/* v33: first five topics, then Load more */
-.docs:not(.open) .docs-rest{display:none}
-.docs-more{margin-top:16px}
-
 /* v34: the whole website is shown a little larger. Change 1.08 to adjust (1 = original size). */
 :root{--z:1}
 @supports(zoom:1){:root{--z:1.08}html{zoom:var(--z)}}
+
+/* v35: lower product picture on the homepage */
+.product-row.product-row .product-card .product-image{aspect-ratio:16/9}
+@media(min-width:1001px){.product-row.count-1 .product-card .product-image{aspect-ratio:auto;height:400px}}
