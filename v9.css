@@ -245,3 +245,17 @@ body{font-size:16px;line-height:1.7}
 .loader .loader-quote{font-size:clamp(20px,2.4vw,30px);line-height:1.5;text-wrap:balance}
 .loader .loader-topic{font-size:13px}
 .loader .loader-card small{font-size:14px}
+
+/* ===== v18 type hierarchy (mobile first). Edit sizes here only. ===== */
+:root{--t-display:30px;--t-h1:30px;--t-h2:24px;--t-h3:18px;--t-lead:16px;--t-body:16px;--t-small:14px;--t-caption:12px}
+@media(min-width:768px){:root{--t-display:48px;--t-h1:44px;--t-h2:32px;--t-lead:18px}}
+body{font-size:var(--t-body);line-height:1.6}
+html body .hero h1{font-size:var(--t-display)!important;line-height:1.15;letter-spacing:-.035em}
+html body .detail h1,html body .form-page h1{font-size:var(--t-h1)!important;line-height:1.15;letter-spacing:-.035em}
+html body .section-heading h2,html body .about h2,html body .contact-panel h2,html body .detail-bottom h2{font-size:var(--t-h2)!important;line-height:1.25;letter-spacing:-.025em}
+.product-info h3.product-info h3,.product-info h3,.latest-info h2,.help-card h3,.form-head h3,.docs-lock h3{font-size:var(--t-h3)!important;line-height:1.4;letter-spacing:-.01em;font-weight:700}
+.hero-copy,.detail-lead{font-size:var(--t-lead);line-height:1.6}
+.section-help,.about>p,.detail-bottom>div>p,.doc-content p,.doc-content li,.form-head p{font-size:var(--t-body);line-height:1.65}
+.product-info p,.latest-info p,.help-card p{font-size:var(--t-small);line-height:1.6}
+.site-header nav a,.button,.product-info .button,.detail-bottom .skill-list span,.about .skill-list span{font-size:var(--t-small);line-height:1.4}
+.pill,.tag,.section-note,.popup small{font-size:var(--t-caption);line-height:1.5}
