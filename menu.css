@@ -1,0 +1,22 @@
+/* Hamburger button and side menu, shared by every page (phones). */
+.menu-btn{display:none}
+.menu{position:fixed;inset:0 0 0 auto;width:min(320px,86%);height:100%;max-width:none;max-height:none;margin:0;padding:20px 22px 28px;border:0;background:#fff;color:#151719;font-family:Manrope,Arial,sans-serif;box-shadow:-20px 0 60px rgba(17,20,24,.22);overflow-y:auto}
+.menu[open]{display:flex;flex-direction:column;animation:menu-in .32s cubic-bezier(.2,.8,.2,1)}
+.menu.closing{animation:menu-out .22s ease-in forwards}
+.menu::backdrop{background:rgba(17,20,24,.45);animation:menu-fade .3s}
+.menu.closing::backdrop{opacity:0;transition:opacity .22s}
+@keyframes menu-in{from{transform:translateX(100%)}}@keyframes menu-out{to{transform:translateX(100%)}}@keyframes menu-fade{from{opacity:0}}
+html:has(.menu[open]){overflow:hidden}
+.menu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:19px;font-weight:800;letter-spacing:-.05em}
+.menu-top i{color:#7398d0;font-style:normal}
+.menu button,.menu-btn{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#eef1f5;color:#151719;place-items:center;cursor:pointer}
+.menu button{display:grid}
+.menu svg,.menu-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu nav{display:grid}
+.menu nav a{display:flex;justify-content:space-between;align-items:center;min-height:54px;border-bottom:1px solid #e6e8e6;color:inherit;font-size:17px;font-weight:600;text-decoration:none}
+.menu nav a::after{content:"→";color:#9aa3ab;font-weight:400}
+.menu nav a[aria-current]{color:#2f5796}
+.menu .menu-talk{display:grid;place-items:center;min-height:50px;margin-top:24px;border-radius:10px;background:#111519;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.menu :focus-visible,.menu-btn:focus-visible{outline:2px solid #2f5796;outline-offset:3px}
+@media screen and (max-width:760px){.menu-btn{display:grid;flex:none}}
+@media(prefers-reduced-motion:reduce){.menu,.menu::backdrop{animation:none!important}}

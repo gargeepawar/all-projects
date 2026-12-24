@@ -24,6 +24,7 @@ window.waLink = v => {
   const fromHtml = (code, base) => {
     const doc = new DOMParser().parseFromString(code, 'text/html'), root = doc.querySelector('main') || doc.body;
     const all = q => [...root.querySelectorAll(q)];
+    all('figure.dg').forEach(x => x.remove());   // diagrams are shown on the full page only
     all('script,style,link,meta,noscript,template,nav,form,input,button,object,embed').forEach(x => x.remove());
     all('ul,ol').forEach(l => { const a = [...l.querySelectorAll('a')]; if (a.length && a.every(x => /^#/.test(x.getAttribute('href') || '')) && l.textContent.replace(/\s/g, '') === a.map(x => x.textContent).join('').replace(/\s/g, '')) l.remove(); });
     const swap = (el, tag) => { const n = doc.createElement(tag); n.append(...el.childNodes); el.replaceWith(n); return n; };
@@ -119,15 +120,20 @@ window.waLink = v => {
   });
 })();
 
-/* Pictures scroll on hover at the same calm speed, whatever their height. Raise SPEED to make it faster. */
+/* Tall pictures scroll at one calm speed: on hover with a mouse, by themselves while in view on touch screens. */
 (() => {
-  const SPEED = 170;   // pixels per second
+  const SPEED = 170;   // pixels per second for a large picture; smaller pictures move slower
+  const boxes = '.product-image,.latest-image,.slide', touch = matchMedia('(hover:none)').matches;
+  const eye = touch && 'IntersectionObserver' in window ? new IntersectionObserver(list => list.forEach(x => x.target.classList.toggle('auto', x.intersectionRatio >= .6)), { threshold: [0, .6] }) : null;
   const set = img => {
-    const box = img.closest('.product-image,.latest-image,.detail-preview');
-    if (box) img.style.setProperty('--scroll', Math.min(60, Math.max(4, (img.offsetHeight - box.clientHeight) / SPEED)).toFixed(1) + 's');
+    const box = img.closest(boxes);
+    if (!box) return;
+    const speed = Math.min(SPEED, Math.max(55, box.clientHeight * .4));
+    img.style.setProperty('--scroll', Math.min(60, Math.max(4, (img.offsetHeight - box.clientHeight) / speed)).toFixed(1) + 's');
+    eye?.observe(box);
   };
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') set(e.target); }, true);
-  addEventListener('resize', () => document.querySelectorAll('.product-image img,.latest-image img,.detail-preview img').forEach(set));
+  let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => document.querySelectorAll(boxes.replace(/,|$/g, ' img$&')).forEach(set), 200); });
 })();
 
 // Keep floating boxes off the first screen (CSS applies this on desktop only)

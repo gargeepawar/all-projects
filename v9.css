@@ -92,7 +92,7 @@ html,body{overflow-x:clip}
 }
 
 /* Product page: full-width picture */
-.detail .detail-preview.slider{width:calc(100vw/var(--z));max-width:none;margin:28px 0 36px calc(50% - 50vw/var(--z))!important;aspect-ratio:auto;height:clamp(240px,48vw,680px);border-radius:0;border-width:1px 0}
+.detail .detail-preview.slider{width:calc(90vw/var(--z));max-width:none;margin:28px 0 36px calc(50% - 45vw/var(--z))!important;aspect-ratio:auto;height:clamp(240px,44vw,640px);border-radius:16px}
 
 /* Smaller About and How-to text */
 .detail-bottom h2{font-size:21px}
@@ -308,3 +308,20 @@ html body .guide .doc-content :is(h3,strong,code,th){color:#fff}
 /* Easier to read small text */
 html body .eyebrow,html body .section-note,html body .hero-meta span{color:#5c6164}
 html body .contact .eyebrow,html body .contact-panel .eyebrow{color:#a3abb1}
+
+/* v38: on touch screens the picture scrolls by itself while it is in view (class "auto" from v9.js) */
+@media(hover:none){.auto.auto.auto img{transform:translateY(min(0px,calc(100cqh - 100%)));transition:transform var(--scroll,20s) cubic-bezier(.3,.2,.7,.9);will-change:transform}}
+/* Quiet logo at the bottom of the loader */
+.loader .loader-logo{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));color:#8b9298;font-size:14px;font-weight:700;letter-spacing:-.03em;text-align:center}
+/* Less space between the header and "Available for select projects" */
+html body .hero{justify-content:flex-start;padding-top:28px!important}
+@media(min-width:1001px){html body .hero{min-height:min(calc(100svh/var(--z) - var(--header)),620px)}html body .hero-grid{align-items:start}}
+/* "How I think" graphic below the text on phones and tablets */
+@media(max-width:1000px){.about>.think{display:block;width:100%;max-width:440px;margin:32px auto 0}}
+/* Wider header on phones */
+@media(max-width:760px){
+  html body .site-header{width:calc(100% - 16px)!important}
+  html body .site-header .header-inner{padding:0 8px 0 16px;gap:8px}
+  html body .site-header .header-inner>:nth-last-child(2){margin:0 0 0 auto!important}
+  html body .site-header .header-inner>:last-child{margin:0!important}
+}

@@ -1,6 +1,8 @@
 /* Website header, footer, short first page and search for the guide and documentation pages. Screen only: the PDF/print layout is untouched. */
 .site-header,.site-footer,.find,.crumbs{display:none}
 @media screen{
+/* Slightly smaller text */
+body{font-size:15.5px}h3{font-size:25px}h4{font-size:17.5px}table{font-size:14px}.toc h2{font-size:30px}.toc a{padding:9px 0}
 html{scroll-padding-top:104px}
 body{padding:0 20px;background:#f7f7f5}
 .site-header{display:block;position:sticky;top:12px;z-index:40;width:100%;max-width:1160px;margin:12px auto 0;background:#ffffffeb;border:1px solid #e1e5ea;border-radius:999px;box-shadow:0 10px 30px rgba(30,50,80,.12);backdrop-filter:blur(12px)}
@@ -40,10 +42,11 @@ body{padding:0 20px;background:#f7f7f5}
 .find-hit{animation:find-hit 2s ease-out}
 @keyframes find-hit{0%,45%{background-color:#dbe5f4}}
 }
+@media screen and (max-width:760px){.header-inner{grid-template-columns:1fr auto auto!important}.header-nav{display:none!important}}
 @media screen and (max-width:700px){
-body{padding:0}
-.site-header{width:calc(100% - 32px)}
-.header-inner{grid-template-columns:1fr auto;padding:0 9px 0 18px}.header-nav{display:none}
+body{padding:0;font-size:15.5px}h3{font-size:22px}h4{font-size:17px}main table{font-size:15px}.toc h2{font-size:26px}
+.site-header{width:calc(100% - 16px)}
+.header-inner{grid-template-columns:1fr auto;padding:0 9px 0 16px}
 .site-header .brand{font-size:18px}
 .sheet{border-radius:0}
 .crumbs{width:calc(100% - 40px);margin:10px auto 0;font-size:13px}.crumbs li+li::before{margin:0 7px}
@@ -55,3 +58,29 @@ body{padding:0}
 }
 @media(prefers-reduced-motion:reduce){.find-hit{animation:none}}
 @media print{.toc h2{margin-bottom:14px}.toc a{padding:7px 0}.toc a::after{content:none}}
+
+/* Diagrams */
+.dg{margin:22px 0;padding:22px;background:#f3f6fa;border:1px solid #dfe5ed;border-radius:14px;font-size:14px;line-height:1.45;break-inside:avoid}
+.dg figcaption{margin-top:14px;color:#59616c;font-size:13px}
+.dg b{display:block;color:#111418;font-weight:700}.dg small{display:block;margin-top:3px;color:#59616c;font-size:13px}
+.dg-flow{display:flex;align-items:stretch;gap:30px}
+.dg-flow>div{position:relative;flex:1;min-width:0;padding:14px;background:#fff;border:1px solid #d5dce6;border-radius:10px}
+.dg-flow>div+div::before{content:"→";position:absolute;left:-23px;top:50%;translate:0 -50%;color:#2f5597;font-weight:700;font-size:17px}
+.dg-flow .on,.dg .on{background:#2f5597;border-color:#2f5597}.dg .on b,.dg .on small{color:#fff}
+.dg-map{display:grid;gap:8px}
+.dg-map>div{display:grid;grid-template-columns:1fr 26px 1.5fr;align-items:center;gap:10px;padding:11px 14px;background:#fff;border:1px solid #d5dce6;border-radius:10px}
+.dg-map>div::before{content:"→";grid-column:2;grid-row:1;color:#2f5597;font-weight:700}.dg-map b{grid-column:1;grid-row:1}.dg-map small{grid-column:3;grid-row:1;margin:0;font-size:14px}
+.dg-page{max-width:560px;margin:0 auto;overflow:hidden;background:#fff;border:1px solid #cfd7e2;border-radius:12px}
+.dg-page>header{display:flex;gap:18px;align-items:center;padding:11px 16px;border-bottom:1px solid #dfe5ed;font-weight:600}
+.dg-page>header span:first-child{margin-right:auto;color:#59616c;font-weight:500}.dg-page>header .cur{color:#2f5597;box-shadow:0 2px #2f5597}
+.dg-row{display:grid;gap:10px;padding:14px 16px}.dg-row.two{grid-template-columns:1fr 1.15fr}
+.dg-box{display:grid;place-content:center;min-height:42px;padding:8px 12px;background:#eaf0f8;border-radius:8px;text-align:center;font-weight:600}
+.dg-box.big{min-height:84px}.dg-box.photo{background:#d5e0f0}.dg-four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dg-four .dg-box{min-height:58px;padding:4px;font-size:13px}
+.dg-links{display:grid;align-content:start;gap:8px;color:#3f4650}
+@media(max-width:700px){
+.dg{padding:16px;margin:18px 0}
+.dg-flow{flex-direction:column;gap:28px}.dg-flow>div+div::before{content:"↓";left:50%;top:-15px;translate:-50% -50%}
+.dg-map>div{grid-template-columns:1fr;gap:2px}.dg-map>div::before{display:none}.dg-map b,.dg-map small{grid-column:1;grid-row:auto}
+.dg-row.two{grid-template-columns:1fr}.dg-page>header{gap:12px;padding:11px 12px}
+}
+@media screen and (max-width:359px){.talk{padding:0 14px;font-size:13px}.site-header .brand{font-size:16px}.header-inner{gap:6px}}

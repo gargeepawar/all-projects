@@ -9,6 +9,7 @@
     const range = document.createRange(); range.setStartAfter(h);
     heads[i + 1] ? range.setEndBefore(heads[i + 1]) : range.setEnd(main, main.childNodes.length);
     const box = document.createElement('div'); box.append(range.cloneContents());
+    box.querySelectorAll('.dg').forEach(x => x.remove());
     box.querySelectorAll('*').forEach(x => x.append(' '));
     return { h, title: squash(h.textContent).replace(/^\d+\.\s*/, ''), text: squash(box.textContent) };
   });

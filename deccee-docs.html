@@ -60,7 +60,8 @@ main td{border:0;padding:2px 0}main td:first-child{font-weight:700}main td:not(:
 }
 @media print{@page{size:A4;margin:20mm 18mm}body{padding:0;background:#fff;font-size:11pt}.sheet{max-width:none;box-shadow:none;margin:0;padding:0}.cover{min-height:250mm;break-after:page}.toc{break-after:page}.top a,.end{display:none}h3,h4{break-after:avoid}tr,li{break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="docs-page.css?v=4">
+<link rel="stylesheet" href="docs-page.css?v=5">
+<link rel="stylesheet" href="menu.css?v=1">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -203,6 +204,7 @@ document.querySelectorAll('main input[type=checkbox]').forEach(function(c,i){
   c.onchange=function(){try{localStorage.setItem(k,c.checked?'1':'0');}catch(e){}};
 });
 </script>
-<script src="docs-page.js?v=2"></script>
+<script src="docs-page.js?v=3"></script>
+<script src="menu.js?v=1"></script>
 </body>
 </html>
