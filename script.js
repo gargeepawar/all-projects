@@ -8,7 +8,7 @@
   const canvas = $('.pattern');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    const GAP = 28, REACH = 170;
+    const GAP = 28, REACH = innerWidth < 761 ? 22 : 40;
     const p = { x: -999, y: -999, tx: -999, ty: -999, power: 0, seen: false };
     let w = 0, h = 0, ripples = [], raf = 0;
     const resize = () => {
@@ -47,7 +47,7 @@
       for (const [x, y, k] of near) {
         if (d2(x, y) < 95) { ctx.strokeStyle = `rgba(78,120,184,${k * .3})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(x, y); ctx.stroke(); }
         ctx.fillStyle = `rgba(62,107,176,${.4 + k * .5})`;
-        ctx.beginPath(); ctx.arc(x, y, 1 + k * 3, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 1 + k * 2, 0, 7); ctx.fill();
       }
       const moving = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > .3 || (p.tx < -900 ? p.power > .01 : p.power < .99);
       if (ripples.length || moving || (!p.seen && !calm)) wake();
