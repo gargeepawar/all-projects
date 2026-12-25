@@ -189,19 +189,6 @@
     forms.forEach(f => io.observe(f));
   }
 
-  /* 7. Buy now opens the contact form with the product already chosen. */
-  const topic = $('select[name="topic"]');
-  $$('[data-buy]').forEach(btn => btn.addEventListener('click', e => {
-    const option = topic && [...topic.options].find(o => o.value === 'buy:' + btn.dataset.buy);
-    if (!option) return; // not on the homepage: follow the link
-    e.preventDefault();
-    topic.value = option.value;
-    const msg = topic.form.elements.message;
-    if (!msg.value.trim() || msg.value.startsWith("Hi, I'd like to buy ")) msg.value = `Hi, I'd like to buy ${option.textContent.replace('Buying ', '').trim()}.`;
-    $('#contact').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
-    topic.form.elements.name.focus({ preventScroll: true });
-  }));
-
   /* 8. Forms: show progress and prevent double sending. */
   $$('form').forEach(f => f.addEventListener('submit', () => {
     const b = $('[data-busy]', f);

@@ -325,3 +325,9 @@ html body .hero{justify-content:flex-start;padding-top:28px!important}
   html body .site-header .header-inner>:nth-last-child(2){margin:0 0 0 auto!important}
   html body .site-header .header-inner>:last-child{margin:0!important}
 }
+
+/* v39: support form extras */
+.contact-form small{display:block;color:#5c6164;font-size:var(--t-small);font-weight:400;line-height:1.5}
+.contact-form input.file{height:auto;padding:9px 10px;font-size:var(--t-small);cursor:pointer}
+.contact-form input.file::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:6px;background:#e8eef6;color:#2f5796;font:600 14px/1.4 Manrope,Arial,sans-serif;cursor:pointer}
+.contact-form ::placeholder{color:#6b7176;opacity:1}
