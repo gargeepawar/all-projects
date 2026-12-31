@@ -1,0 +1,16 @@
+# Gargee Pawar
+
+> Gargee Pawar is an independent Shopify and web developer based in India, combining development, design and business thinking.
+
+## Services
+- Shopify themes and stores: Theme development in Liquid, custom sections and settings that a store owner can edit without code.
+- Custom websites: Responsive websites and interfaces built with JavaScript, CSS and PHP, including interactive Three.js experiences.
+- Automation and integrations: Connecting forms, sheets and other tools so routine work takes fewer manual steps.
+
+## Work
+- [Deccee how-to guide](https://gargeepawar.github.io/deccee-how-to-guide.html): set up the Deccee Shopify theme for footwear stores
+- [Deccee documentation](https://gargeepawar.github.io/deccee-docs.html): sections, settings and FAQ
+
+## Contact
+- Email: garaawork@gmail.com
+- Website: https://gargeepawar.github.io/

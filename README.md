@@ -1,3 +1,3 @@
-# Gargee Pawar — Portfolio
+# Gargee Pawar - Portfolio
 
-Live: https://gargeepawar.github.io/all-projects/
+Live: https://gargeepawar.github.io/

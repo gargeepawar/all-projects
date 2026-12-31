@@ -41,7 +41,7 @@
     if (!p) host.innerHTML = `<section class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto">${crumbs(['Projects', 'index.html#work'], ['Not found'])}<div class="empty-state">${failed ? 'This project could not load. Please refresh the page.' : 'That project was not found.'} <a href="index.html#work">See all projects</a></div></section>`;
     else {
       const [guide, docs] = await Promise.all([window.readDoc(p.guide, format), window.readDoc(p.documentation, format)]);
-      document.title = p.title + ' — Gargee Pawar';
+      document.title = p.title + ' - Gargee Pawar';
       $('meta[name=description]').content = p.description;
       $('link[rel=canonical]').href += '?slug=' + encodeURIComponent(p.slug);
       host.innerHTML = `<section id="overview" class="detail wrap py-16 w-[min(100%-var(--gutter)*2,var(--max))] mx-auto">${crumbs(['Projects', 'index.html#work'], [p.title])}<div class="detail-top grid grid-cols-[minmax(0,1fr)_270px] gap-10 items-end"><div><span class="tag inline-block text-xs font-bold text-[#2f5796] bg-[#e8eef6] rounded-full px-3 py-1"><span style="text-transform:capitalize">${esc(String(p.type).toLowerCase())}</span></span><h1>${esc(p.title)}<span class="brand-dot">.</span></h1><p class="detail-lead">${esc(p.description)}</p></div><div class="detail-buy">${p.price ? `<p class="price price-big">${esc(p.price)}</p>` : ''}${buy(p, 'button button-blue button-big inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer bg-[#2f5796] text-white rounded-md')}<div class="card-actions flex flex-wrap gap-2.5"><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#support">Support</a><a class="button inline-flex justify-center items-center min-h-[46px] px-5 py-2.5 border border-transparent text-sm font-bold text-center cursor-pointer button-outline bg-white rounded-[14px]" href="#docs">Docs</a></div></div></div>
@@ -97,7 +97,7 @@
       const item = list.find(p => 'item:' + p.slug === topic), files = [...(f.elements.images?.files || [])];
       if (files.length > 3) throw new Error('Please choose up to 3 images.');
       const images = []; for (const x of files) images.push(await shrink(x));
-      const r = await post({ action: 'form', kind: f.dataset.productTitle ? 'Support request' : 'New enquiry', product: item?.title || f.dataset.productTitle || '', store: d.store || '', images, name: d.name, email: d.email, message: d.message, website: d.website });
+      const r = await post({ action: 'form', kind: f.dataset.productTitle ? 'Support request' : 'New enquiry', product: item?.title || f.dataset.productTitle || (topic === 'role' ? 'Job or role' : ''), store: d.store || '', images, name: d.name, email: d.email, message: d.message, website: d.website });
       if (!r.ok) throw new Error(r.error);
       f.outerHTML = '<div class="form-done" role="status"><b>✓</b><h3>Message sent.</h3><p>I will reply to your email address.</p></div>';
     } catch (x) { say(x instanceof TypeError ? 'Could not connect. Please try again.' : x.message); }
