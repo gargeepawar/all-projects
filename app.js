@@ -2,7 +2,16 @@
   const S = window.SITE || {}, $ = s => document.querySelector(s);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const web = u => /^https?:\/\//i.test(u || '') ? u : '';
-  const img = v => { const u = String(v || '').split(',')[0].trim().replace(/^assets\//, ''); return esc(web(u) || (/^[\w./-]+$/.test(u || '') ? u : 'project-placeholder.svg')); };
+  /* Turns a sheet cell into an address a browser can show: Drive and GitHub page links, old repo links and file names with spaces. */
+  const img = v => {
+    let u = String(v || '').split(',')[0].trim()
+      .replace(/^https?:\/\/gargeepawar\.github\.io\/(all-projects\/|gargeepawar\.github\.io\/)?/i, '')
+      .replace(/^(\.?\/)?(all-projects\/|assets\/)?/i, '')
+      .replace(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^?]+).*$/i, 'https://raw.githubusercontent.com/$1/$2');
+    const id = u.match(/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:[^#]*&)?id=)([\w-]+)/);
+    if (id) u = 'https://drive.google.com/thumbnail?id=' + id[1] + '&sz=w2000';
+    return esc(web(u) || (/^[\w./ ()%-]+$/.test(u) ? u : 'project-placeholder.svg'));
+  };
   const page = p => 'product.html?slug=' + encodeURIComponent(p.slug);
   /* Buy now appears only when the buy_url cell has a link, such as the Shopify Theme Store page. */
   const buy = (p, cls, none = '') => web(p.buy_url) ? `<a class="${cls}" href="${esc(p.buy_url)}" target="_blank" rel="noopener">Buy now</a>` : none;

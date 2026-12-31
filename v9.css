@@ -332,14 +332,15 @@ html body .hero{justify-content:flex-start;padding-top:28px!important}
 .contact-form input.file::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:6px;background:#e8eef6;color:#2f5796;font:600 14px/1.4 Manrope,Arial,sans-serif;cursor:pointer}
 .contact-form ::placeholder{color:#6b7176;opacity:1}
 
-/* Services, hiring and questions */
-#services>.info-grid,#hiring>.info-grid{width:100%;max-width:none}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin:20px 0;padding:0;list-style:none}
-.info-grid li{border-top:2px solid #2f5796;padding-top:14px}
-.info-grid h3{margin:0 0 6px;font-size:17px}
-.info-grid p{margin:0;line-height:1.7}
-.info-grid a{color:#2f5796;text-decoration:underline}
-.faq{margin-top:16px}
-.faq details{border-bottom:1px solid #e6e8e6;padding:14px 0}
-.faq summary{cursor:pointer;font-weight:700}
-.faq p{margin:8px 0 0;line-height:1.7}
+/* What I do */
+#services>h2,#services>.section-help{max-width:620px}
+#services>.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;width:100%;max-width:none;margin:28px 0 0;padding:0;list-style:none}
+.svc{display:flex;flex-direction:column;padding:28px;background:#fff;border:1px solid #e6e8e6;border-radius:16px}
+.svc-icon{display:grid;place-content:center;width:52px;height:52px;border-radius:12px;background:#e8eef6;color:#2f5796}
+.svc-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{margin:20px 0 8px;font-size:19px;line-height:1.3}
+.svc p{margin:0 0 16px;line-height:1.65;color:#4a5055}
+.svc ul{margin:0 0 22px;padding:16px 0 0;border-top:1px solid #e6e8e6;list-style:none;font-size:14px}
+.svc ul li{position:relative;padding:4px 0 4px 24px}
+.svc ul li::before{content:"";position:absolute;left:3px;top:9px;width:10px;height:5px;border:solid #2f5796;border-width:0 0 2px 2px;rotate:-45deg}
+.svc>a{margin-top:auto;font-weight:700;font-size:14px;color:#2f5796;text-decoration:underline;text-underline-offset:4px}
